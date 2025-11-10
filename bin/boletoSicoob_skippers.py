@@ -1,9 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Gerador de Boleto Sicoob - SKIPPERS LTDA
+Gerador de Boleto Sicoob - ESCOLA SKIPPER'S
 
-Este script gera um boleto bancário do Sicoob para a empresa SKIPPERS LTDA.
+Este script gera um boleto bancário do Sicoob baseado em boleto real.
+Dados extraídos de: specs/Sicoob/Boleto_Sicoob_Real_SKIPPERs.pdf
 Utiliza o padrão use_dv=False (formato clássico).
 """
 import sys
@@ -18,56 +19,61 @@ from pyboleto.pdf import BoletoPDF
 
 
 def gerar_boleto_skippers():
-    """Gera boleto para SKIPPERS LTDA"""
+    """Gera boleto para SKIPPERS - baseado em boleto real
+
+    Dados extraídos de: specs/Sicoob/Boleto_Sicoob_Real_SKIPPERs.pdf
+    Linha digitável esperada: 75691.31753 01055.961005 00013.980016 1 12560000138950
+    """
 
     # Criar instância do boleto (padrão clássico - use_dv=False)
     boleto = BoletoSicoob(use_dv=False)
 
-    # Dados do beneficiário (SKIPPERS LTDA)
-    boleto.cedente = 'SKIPPERS TRANSPORTES LTDA'
-    boleto.cedente_documento = "12.345.678/0001-90"
+    # Dados do beneficiário (ESCOLA SKIPPER'S)
+    boleto.cedente = "ESCOLA SKIPPER'S BILINGUE DE EDUCACAO INFANTIL E E"
+    boleto.cedente_documento = "35.313.823/0001-51"
     boleto.cedente_endereco = (
-        "Av. Principal, 1500 - Distrito Industrial - "
-        "São Paulo/SP - CEP: 01234-567"
+        "POLICENAS MASCARENHAS 355 - SAO GERALDO - "
+        "Sete Lagoas/MG - CEP: 35700-184"
     )
 
     # Dados bancários
-    boleto.agencia_cedente = '4092'
-    boleto.conta_cedente = '123456'
-    boleto.codigo_beneficiario = '834467'
+    boleto.agencia_cedente = '3175'
+    boleto.conta_cedente = '1063679'
+    boleto.codigo_beneficiario = '559610'
     boleto.carteira = '1'  # Carteira simples
 
     # Nosso número e número do documento
-    boleto.nosso_numero = '374875'
-    boleto.numero_documento = '2025/001'
+    boleto.nosso_numero = '139'
+    boleto.numero_documento = '2126'
 
     # Datas
-    boleto.data_vencimento = datetime.date(2025, 5, 10)
-    boleto.data_documento = datetime.date(2025, 4, 10)
-    boleto.data_processamento = datetime.date(2025, 4, 10)
+    boleto.data_vencimento = datetime.date(2025, 11, 5)
+    boleto.data_documento = datetime.date(2025, 10, 21)
+    boleto.data_processamento = datetime.date(2025, 10, 21)
 
     # Valor
-    boleto.valor_documento = 51.23
+    boleto.valor_documento = 1389.50
 
     # Instruções
     boleto.instrucoes = [
-        "- Não receber após o vencimento",
-        "- Multa de 2% após o vencimento",
-        "- Juros de 0,033% ao dia",
+        "Mensalidade - 2 Periodo B - 11a",
+        "ALICE FERREIRA CRUZ E OLIVEIRA",
+        "DESCONTO DE R$ 69,48 ATE 05/11/2025",
+        "APOS VENCIMENTO MULTA DE R$ 27,79",
+        "APOS VENCIMENTO JUROS DE R$ 0,48 AO DIA",
     ]
 
     # Demonstrativo
     boleto.demonstrativo = [
-        "- Serviço de transporte - Nota Fiscal 12345",
-        "- Referente ao mês 04/2025",
-        "- Total: R$ 51,23",
+        "Mensalidade - 2 Periodo B - 11a",
+        "ALICE FERREIRA CRUZ E OLIVEIRA",
     ]
 
     # Dados do sacado (pagador)
     boleto.sacado = [
-        "João da Silva Transportes ME",
-        "Rua Comercial, 789 - Centro - São Paulo/SP",
-        "CNPJ: 98.765.432/0001-10"
+        "M&S DO BRASIL LTDA - CNPJ: 05.230.380/0001-74",
+        "RUA PROFESSOR MARCIANO TAO 399 - SANTA LUZIA",
+        "SETE LAGOAS - MG - CEP: 35700-063"
     ]
 
     return boleto
@@ -76,7 +82,7 @@ def gerar_boleto_skippers():
 def main():
     """Função principal"""
     print("=" * 70)
-    print("Gerador de Boleto Sicoob - SKIPPERS LTDA")
+    print("Gerador de Boleto Sicoob - ESCOLA SKIPPER'S (Boleto Real)")
     print("=" * 70)
     print()
 

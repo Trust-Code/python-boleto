@@ -1,10 +1,11 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Gerador de Boleto Sicoob - VOX TELECOM
+Gerador de Boleto Sicoob - UWBR VOX
 
-Este script gera um boleto bancário do Sicoob para a empresa VOX TELECOM.
-Utiliza o padrão use_dv=True (formato 2025+).
+Este script gera um boleto bancário do Sicoob baseado em boleto real.
+Dados extraídos de: specs/Sicoob/Boleto_Sicoob_Real_VOX.pdf
+Utiliza o padrão use_dv=False (formato clássico).
 """
 import sys
 import os
@@ -18,57 +19,59 @@ from pyboleto.pdf import BoletoPDF
 
 
 def gerar_boleto_vox():
-    """Gera boleto para VOX TELECOM"""
+    """Gera boleto para UWBR VOX - baseado em boleto real
 
-    # Criar instância do boleto (padrão 2025+ - use_dv=True)
-    boleto = BoletoSicoob(use_dv=True)
+    Dados extraídos de: specs/Sicoob/Boleto_Sicoob_Real_VOX.pdf
+    Linha digitável esperada: 75691.40929 01083.446706 37487.520019 3 10770000005123
+    """
 
-    # Dados do beneficiário (VOX TELECOM)
-    boleto.cedente = 'VOX TELECOM SERVICOS LTDA'
-    boleto.cedente_documento = "23.456.789/0001-45"
+    # Criar instância do boleto (padrão clássico - use_dv=False)
+    boleto = BoletoSicoob(use_dv=False)
+
+    # Dados do beneficiário (UWBR VOX)
+    boleto.cedente = 'UWBR Vox Telecomunicacoes S/A'
+    boleto.cedente_documento = "12.105.570/0001-25"
     boleto.cedente_endereco = (
-        "Rua das Comunicações, 250 - Belo Horizonte/MG - CEP: 30120-000"
+        "Rua Juca Miranda, 349 - Jardim Sao Luiz - "
+        "Montes Claros/MG - CEP: 39401-507"
     )
 
     # Dados bancários
-    boleto.agencia_cedente = '3069'
-    boleto.conta_cedente = '84725'
-    boleto.codigo_beneficiario = '225'
+    boleto.agencia_cedente = '4092'
+    boleto.conta_cedente = '0'
+    boleto.codigo_beneficiario = '834467'
     boleto.carteira = '1'  # Carteira simples
 
     # Nosso número e número do documento
-    boleto.nosso_numero = '1250'
-    boleto.numero_documento = 'FAT-2025/0315'
+    boleto.nosso_numero = '374875'
+    boleto.numero_documento = '1/FAT250428093704103'
 
-    # Datas (período 2)
-    boleto.data_vencimento = datetime.date(2025, 6, 15)
-    boleto.data_documento = datetime.date(2025, 5, 15)
-    boleto.data_processamento = datetime.date(2025, 5, 15)
+    # Datas
+    boleto.data_vencimento = datetime.date(2025, 5, 10)
+    boleto.data_documento = datetime.date(2025, 4, 28)
+    boleto.data_processamento = datetime.date(2025, 5, 7)
 
     # Valor
-    boleto.valor_documento = 189.90
+    boleto.valor_documento = 51.23
 
     # Instruções
     boleto.instrucoes = [
-        "- Não receber após 30 dias do vencimento",
-        "- Multa de 2% após o vencimento",
-        "- Juros de mora de 1% ao mês",
-        "- Em caso de dúvidas ligue: (31) 3333-4444",
+        "Apos o vencimento cobrar 0,033 mora/dia e 2% Multa.",
+        "Abril/2025",
     ]
 
     # Demonstrativo
     boleto.demonstrativo = [
-        "- Plano Internet Fibra 200MB - R$ 149,90",
-        "- TV por assinatura HD - R$ 40,00",
-        "- Total: R$ 189,90",
-        "- Referência: 05/2025",
+        "Contrato: 0117917",
+        "Competencia Mes: Abril",
+        "Parcela Atual: 1 |Total de Parcelas: 1",
     ]
 
     # Dados do sacado (pagador)
     boleto.sacado = [
-        "Maria Oliveira Santos",
-        "Rua das Flores, 456 - Apto 301 - Savassi - Belo Horizonte/MG",
-        "CPF: 123.456.789-00"
+        "MAXWELL DA SILVA OLIVEIRA - CPF: 850.761.716-68",
+        "RUA PRESIDENTE KENNEDY, 126 - PAPAVENTO",
+        "Sete Lagoas - MG - CEP: 35700-483"
     ]
 
     return boleto
@@ -77,7 +80,7 @@ def gerar_boleto_vox():
 def main():
     """Função principal"""
     print("=" * 70)
-    print("Gerador de Boleto Sicoob - VOX TELECOM")
+    print("Gerador de Boleto Sicoob - UWBR VOX (Boleto Real)")
     print("=" * 70)
     print()
 
