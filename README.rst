@@ -80,59 +80,96 @@ Installation
 Você pode instalar o pyboleto através do Python Package Index (PyPI)
 ou instalando diretamente da fonte.
 
-Para instalar usando o pip,::
+**IMPORTANTE:** Em sistemas Linux modernos (Ubuntu 23+, Debian 12+), é **obrigatório** usar um ambiente virtual para evitar o erro ``externally-managed-environment``. Veja as instruções abaixo.
 
-    $ pip3 install python3-boleto
+.. _pyboleto-installing-venv:
 
+Instalação Recomendada (com Ambiente Virtual)
+----------------------------------------------
 
-.. _pyboleto-installing-from-source:
+**1. Criar e ativar um ambiente virtual:**
 
-Instalando da fonte (Recomendado)
---------------------------------------
+::
 
-**Método recomendado usando pip (substitui setup.py install):**
+    # Instalar python3-venv se necessário
+    $ sudo apt-get install python3-venv python3-full
 
-Clone o repositório e instale usando pip::
+    # Criar ambiente virtual
+    $ python3 -m venv venv
+
+    # Ativar o ambiente virtual
+    $ source venv/bin/activate
+
+    # Seu prompt mudará para (venv) indicando que está ativo
+
+**2. Instalar o pyboleto no ambiente virtual:**
+
+Do PyPI::
+
+    (venv) $ pip install python3-boleto
+
+Ou da fonte::
+
+    (venv) $ git clone https://github.com/Trust-Code/python-boleto.git
+    (venv) $ cd python-boleto
+    (venv) $ pip install -e .    # modo desenvolvimento
+    # ou
+    (venv) $ pip install .        # instalação normal
+
+**3. Usar o pyboleto:**
+
+Sempre ative o ambiente virtual antes de usar::
+
+    $ source venv/bin/activate
+    (venv) $ python seu_script.py
+
+**4. Desativar o ambiente virtual:**
+
+::
+
+    (venv) $ deactivate
+
+.. _pyboleto-installing-user:
+
+Instalação Alternativa (Diretório do Usuário)
+----------------------------------------------
+
+Se você não quer usar ambiente virtual, pode instalar no diretório do usuário::
+
+    $ pip3 install --user python3-boleto
+
+Ou da fonte::
 
     $ git clone https://github.com/Trust-Code/python-boleto.git
     $ cd python-boleto
-    $ pip3 install -e .
+    $ pip3 install --user .
 
-Para instalação em modo desenvolvimento (editable mode)::
+**Nota:** Esta opção instala em ``~/.local/`` e não requer sudo.
 
-    $ pip3 install -e .
+.. _pyboleto-installing-system:
 
-Para instalação normal::
+Instalação Global (Não Recomendado)
+------------------------------------
 
-    $ pip3 install .
+Para instalar globalmente no sistema (não recomendado, pode quebrar pacotes do sistema)::
+
+    $ pip3 install --break-system-packages python3-boleto
+
+**⚠️ AVISO:** Usar ``--break-system-packages`` pode causar conflitos com o gerenciador de pacotes do sistema. Use apenas se você souber o que está fazendo.
+
+.. _pyboleto-installing-pypi:
+
+Instalação via PyPI (Simples)
+------------------------------
+
+Para instalar usando o pip (dentro de um ambiente virtual)::
+
+    $ python3 -m venv venv
+    $ source venv/bin/activate
+    (venv) $ pip install python3-boleto
 
 **Nota:** O comando ``python setup.py install`` está deprecado desde 2021.
 Use sempre ``pip install .`` ao invés de executar setup.py diretamente.
-
-.. _pyboleto-installing-from-tarball:
-
-Instalando a partir de um tarball
---------------------------------------
-
-Baixe a última versão do pyboleto em
-http://pypi.python.org/pypi/python-boleto/
-
-Você pode instalar utilizando::
-
-    $ tar xvfz python-boleto-0.0.0.tar.gz
-    $ cd python-boleto-0.0.0
-    $ pip3 install .
-
-.. _pyboleto-installing-from-hg:
-
-Utilizando a versão de desenvolvimento
------------------------------
-
-Você pode clonar o repositório usando o seguinte comando::
-
-    $ git clone https://github.com/Trust-Code/python-boleto.git
-    $ cd python-boleto
-    $ pip3 install -e .
 
 .. _pyboleto-unittests:
 
@@ -142,7 +179,9 @@ Executando Testes
 Pré-requisitos para testes
 ---------------------------
 
-Você irá precisar do `pdftohtml`_ instalado no sistema::
+**1. Instalar poppler-utils (para pdftohtml):**
+
+::
 
     # Ubuntu/Debian
     $ sudo apt-get install poppler-utils
@@ -155,37 +194,52 @@ Você irá precisar do `pdftohtml`_ instalado no sistema::
 
 .. _pdftohtml: http://poppler.freedesktop.org/
 
+**2. Criar e ativar ambiente virtual (se ainda não tiver):**
+
+::
+
+    $ python3 -m venv venv
+    $ source venv/bin/activate
+
+**3. Instalar o projeto em modo desenvolvimento:**
+
+::
+
+    (venv) $ pip install -e .
+
 Executando os testes
 --------------------
+
+**IMPORTANTE:** Execute todos os comandos de teste dentro do ambiente virtual ativado.
 
 **Método 1: Usando pytest (Recomendado)**
 
 Instale as dependências de teste::
 
-    $ pip3 install pytest pytest-cov
+    (venv) $ pip install pytest pytest-cov
 
 Execute todos os testes::
 
-    $ pytest tests/
+    (venv) $ pytest tests/
 
 Execute com cobertura de código::
 
-    $ pytest --cov=pyboleto tests/
+    (venv) $ pytest --cov=pyboleto tests/
 
 Execute um teste específico::
 
-    $ pytest tests/test_banco_itau.py
-    $ pytest tests/test_banco_bradesco.py
+    (venv) $ pytest tests/test_banco_itau.py
+    (venv) $ pytest tests/test_banco_bradesco.py
 
 **Método 2: Usando unittest**
 
 Execute todos os testes::
 
-    $ python3 -m unittest discover tests/
+    (venv) $ python -m unittest discover tests/
 
 Execute um teste específico::
 
-    $ python3 -m unittest tests.test_banco_itau
+    (venv) $ python -m unittest tests.test_banco_itau
 
 **Método 3: Usando setup.py (Legado - não recomendado)**
 
@@ -196,15 +250,27 @@ Execute um teste específico::
 Script de Teste Rápido
 ----------------------
 
-Para testar rapidamente a geração de boletos, você pode usar os scripts de exemplo incluídos::
+Para testar rapidamente a geração de boletos, você pode usar os scripts de exemplo incluídos.
+
+**Certifique-se de estar no ambiente virtual:**
+
+::
+
+    $ source venv/bin/activate
+
+**Execute os scripts de exemplo:**
+
+::
 
     # Gerar boleto em PDF
-    $ pdf_pyboleto_sample.py
+    (venv) $ pdf_pyboleto_sample.py
 
     # Gerar boleto em HTML
-    $ html_pyboleto_sample.py
+    (venv) $ html_pyboleto_sample.py
 
-Ou criar seu próprio script de teste::
+**Ou criar seu próprio script de teste:**
+
+::
 
     #!/usr/bin/env python3
     # test_boleto.py
@@ -247,9 +313,13 @@ Ou criar seu próprio script de teste::
 
     print("Boleto gerado: boleto-teste.pdf")
 
-Execute o script::
+**Execute o script:**
 
-    $ python3 test_boleto.py
+::
+
+    (venv) $ python test_boleto.py
+
+O arquivo ``boleto-teste.pdf`` será gerado no diretório atual.
 
 .. _pyboleto-license:
 
