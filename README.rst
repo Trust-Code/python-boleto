@@ -246,6 +246,28 @@ Executando os testes
 | Caixa            | ⚠ Parcial   | Alguns testes podem falhar                    |
 +------------------+-------------+-----------------------------------------------+
 
+**Regenerando arquivos XML esperados (testes PDF)**
+
+Se você atualizou o ``pdftohtml`` e os testes de PDF estão falhando apenas por diferenças
+de formatação XML (ordem de atributos), você pode regenerar os arquivos esperados:
+
+::
+
+    # Ativar venv
+    $ source venv/bin/activate
+
+    # Instalar poppler-utils (se ainda não instalado)
+    $ sudo apt install poppler-utils
+
+    # Regenerar arquivos XML esperados
+    (venv) $ python3 regenerate_expected_xml.py
+
+    # Verificar se os testes passam
+    (venv) $ python3 -m unittest tests.test_banco_sicoob
+
+**Observação**: O pdftohtml versão 24.02.0+ gera XML com ordem de atributos diferente
+das versões anteriores, mas o conteúdo é idêntico.
+
 Exemplo Completo: Gerar Boleto do Sicoob
 -----------------------------------------
 
