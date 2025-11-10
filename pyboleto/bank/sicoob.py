@@ -33,7 +33,9 @@ class BoletoSicoob(BoletoData):
 
     @property
     def modalidade(self):
-        return '01' if self.carteira == '1' else '03'
+        # Sicoob usa sempre modalidade 03 para carteira registrada
+        # Independente do valor da carteira (1 ou 3)
+        return '03'
 
     @property
     def dv_nosso_numero(self):
@@ -88,7 +90,9 @@ class BoletoSicoob(BoletoData):
         nn = self.nosso_numero.zfill(7) if self.use_dv else self.nosso_numero.zfill(8)
         dv = str(self.dv_nosso_numero) if self.dv_nosso_numero != '' else ''
         nn_completo = nn + dv
-        content = "%1s%4s%2s%7s%8s%3s" % (self.carteira,
+        # Primeiro dígito do campo livre é sempre '3' para Sicoob (código da modalidade)
+        # independente do valor da carteira (1 ou 3)
+        content = "%1s%4s%2s%7s%8s%3s" % ('3',
                                           self.agencia_cedente.zfill(4),
                                           self.modalidade.zfill(2),
                                           self.codigo_beneficiario.zfill(7),

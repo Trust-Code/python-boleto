@@ -24,7 +24,6 @@ class TestBancoSicoob(BoletoTestCase):
             d.numero_documento = '1212/1'
             self.dados.append(d)
 
-    @unittest.skip("Não Implementado")
     def test_linha_digitavel(self):
         self.assertEqual(
             self.dados[0].linha_digitavel,
