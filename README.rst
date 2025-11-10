@@ -79,64 +79,76 @@ Installation
 
 .. _pyboleto-quick-start:
 
-Quick Start - Instalação Local (Recomendado)
----------------------------------------------
+Quick Start - Instalação Simples
+---------------------------------
 
-**Instalação rápida no diretório do usuário (sem sudo, sem venv):**
+**Ubuntu 24.04+ / Debian 12+: Use ambiente virtual (mais simples do que parece!)**
 
 ::
 
-    # Clonar o repositório
+    # 1. Clonar o repositório
     $ git clone https://github.com/Trust-Code/python-boleto.git
     $ cd python-boleto
 
-    # Instalar localmente em ~/.local/
+    # 2. Criar ambiente virtual (apenas uma vez)
+    $ python3 -m venv venv
+
+    # 3. Ativar ambiente virtual
+    $ source venv/bin/activate
+
+    # 4. Instalar
+    (venv) $ pip install -e .
+
+    # 5. Usar normalmente
+    (venv) $ python seu_script.py
+
+    # Sempre ative o venv antes de usar:
+    $ source venv/bin/activate
+
+**Por que venv é necessário?** Ubuntu 24.04+ bloqueia instalações de pacotes Python fora de ambientes virtuais para proteger o sistema. O ``--user`` também não funciona mais. Usar venv é a forma correta e segura.
+
+**Desativar o venv:**
+
+::
+
+    (venv) $ deactivate
+
+.. _pyboleto-installing-without-venv:
+
+Alternativa: Instalação sem venv (requer modificação do sistema)
+-----------------------------------------------------------------
+
+**⚠️ NÃO RECOMENDADO** - Apenas se você realmente não pode usar venv.
+
+**Opção 1: Remover proteção temporariamente**
+
+::
+
+    # Remover arquivo de proteção
+    $ sudo rm /usr/lib/python3.*/EXTERNALLY-MANAGED
+
+    # Agora pode usar --user
     $ pip3 install --user -e .
 
-    # Testar a instalação
-    $ python3 -c "import pyboleto; print('pyboleto instalado com sucesso!')"
+    # Reinstalar arquivo de proteção
+    $ sudo apt install --reinstall python3-pip
 
-**Nota:** Esta instalação coloca os arquivos em ``~/.local/lib/python3.X/site-packages/`` e os scripts em ``~/.local/bin/``. Não requer permissões de root.
+**Opção 2: Forçar instalação global (pode quebrar o sistema)**
+
+::
+
+    $ pip3 install --break-system-packages -e .
 
 .. _pyboleto-installing-from-pypi:
 
 Instalação via PyPI
 -------------------
 
-Para instalar a versão estável do PyPI::
+Para instalar a versão estável do PyPI (dentro do venv)::
 
-    $ pip3 install --user python3-boleto
-
-.. _pyboleto-installing-venv:
-
-Instalação com Ambiente Virtual (Opcional)
--------------------------------------------
-
-Se você preferir isolar as dependências em um ambiente virtual::
-
-    # Instalar python3-venv se necessário
-    $ sudo apt-get install python3-venv python3-full
-
-    # Criar e ativar ambiente virtual
     $ python3 -m venv venv
     $ source venv/bin/activate
-
-    # Instalar o pyboleto
-    (venv) $ pip install -e .
-
-    # Para desativar o ambiente virtual
-    (venv) $ deactivate
-
-.. _pyboleto-installing-system:
-
-Instalação Global (Não Recomendado)
-------------------------------------
-
-**⚠️ Apenas para sistemas que permitem:** Em Ubuntu 23+ você receberá erro ``externally-managed-environment``. Use ``--user`` ao invés.
-
-Para instalar globalmente (requer sudo)::
-
-    $ sudo pip3 install --break-system-packages .
+    (venv) $ pip install python3-boleto
 
 **Nota:** O comando ``python setup.py install`` está deprecado desde 2021.
 Use sempre ``pip install`` ao invés de executar setup.py diretamente.
@@ -146,10 +158,10 @@ Use sempre ``pip install`` ao invés de executar setup.py diretamente.
 Executando Testes
 ===================
 
-Pré-requisitos para testes
----------------------------
+Pré-requisitos
+--------------
 
-**Instalar poppler-utils (necessário para alguns testes):**
+**1. Instalar poppler-utils (necessário para alguns testes):**
 
 ::
 
@@ -164,63 +176,64 @@ Pré-requisitos para testes
 
 .. _pdftohtml: http://poppler.freedesktop.org/
 
-**Instalar o projeto em modo desenvolvimento (se ainda não instalou):**
+**2. Configurar ambiente virtual e instalar projeto:**
 
 ::
 
     $ cd python-boleto
-    $ pip3 install --user -e .
+    $ python3 -m venv venv
+    $ source venv/bin/activate
+    (venv) $ pip install -e .
 
 Executando os testes
 --------------------
 
 **Método 1: Usando pytest (Recomendado)**
 
-Instale pytest::
+::
 
-    $ pip3 install --user pytest pytest-cov
+    # Ativar venv (se ainda não estiver ativo)
+    $ source venv/bin/activate
 
-Execute todos os testes::
+    # Instalar pytest
+    (venv) $ pip install pytest pytest-cov
 
-    $ pytest tests/
+    # Executar todos os testes
+    (venv) $ pytest tests/
 
-Execute com cobertura de código::
+    # Com cobertura de código
+    (venv) $ pytest --cov=pyboleto tests/
 
-    $ pytest --cov=pyboleto tests/
-
-Execute um teste específico::
-
-    $ pytest tests/test_banco_itau.py
-    $ pytest tests/test_banco_bradesco.py
-    $ pytest tests/test_banco_sicoob.py
+    # Teste específico
+    (venv) $ pytest tests/test_banco_sicoob.py -v
 
 **Método 2: Usando unittest (padrão Python)**
 
-Execute todos os testes::
+::
 
-    $ python3 -m unittest discover tests/
+    # Ativar venv
+    $ source venv/bin/activate
 
-Execute um teste específico::
+    # Executar todos os testes
+    (venv) $ python -m unittest discover tests/
 
-    $ python3 -m unittest tests.test_banco_itau
-    $ python3 -m unittest tests.test_banco_sicoob
+    # Teste específico
+    (venv) $ python -m unittest tests.test_banco_sicoob
 
-Exemplo: Teste do Banco Sicoob
-------------------------------
+Exemplo Completo: Gerar Boleto do Sicoob
+-----------------------------------------
 
-**Executar teste unitário do Sicoob:**
+**1. Executar teste unitário do Sicoob:**
 
 ::
 
     $ cd python-boleto
-    $ python3 -m unittest tests.test_banco_sicoob
+    $ source venv/bin/activate
+    (venv) $ python -m unittest tests.test_banco_sicoob
 
-    # Ou com pytest
-    $ pytest tests/test_banco_sicoob.py -v
+**2. Gerar um boleto do Sicoob em PDF:**
 
-**Gerar um boleto do Sicoob em PDF:**
-
-Crie um arquivo ``test_sicoob.py``::
+Crie um arquivo ``test_sicoob.py`` no diretório do projeto::
 
     #!/usr/bin/env python3
     # -*- coding: utf-8 -*-
@@ -285,11 +298,12 @@ Crie um arquivo ``test_sicoob.py``::
     print(f"  Código de Barras: {boleto.barcode}")
     print(f"  Linha Digitável: {boleto.linha_digitavel}")
 
-**Execute o script:**
+**3. Execute o script (com venv ativo):**
 
 ::
 
-    $ python3 test_sicoob.py
+    $ source venv/bin/activate
+    (venv) $ python test_sicoob.py
 
 **Saída esperada:**
 
@@ -301,6 +315,8 @@ Crie um arquivo ``test_sicoob.py``::
       Linha Digitável: 75693.30699 03000.022506 00000.035017 3 67860000025000
 
 O arquivo ``boleto-sicoob.pdf`` será gerado no diretório atual.
+
+**Dica:** Após ativar o venv com ``source venv/bin/activate``, você pode executar vários scripts sem precisar ativar novamente. O prompt mudará para ``(venv) $`` indicando que o ambiente está ativo.
 
 **Testar outros bancos:**
 
