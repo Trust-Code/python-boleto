@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python3-boleto"
+dynamic = ["version"]
+description = "Python Library to create 'boletos de cobrança bancária' for several Brazilian banks"
+readme = "README.rst"
+authors = [
+    {name = "Trust-Code", email = "suporte@trustcode.com.br"}
+]
+license = {text = "BSD"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: BSD License",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.6",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Framework :: Django",
+]
+keywords = ["boleto", "banking", "brazil", "finance"]
+requires-python = ">=3.6"
+dependencies = [
+    "reportlab",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "pylint",
+    "tox",
+    "coverage",
+    "pep8",
+    "sphinx",
+]
+
+[project.urls]
+Homepage = "https://github.com/Trust-Code/python-boleto"
+Download = "http://pypi.python.org/pypi/pyboleto"
+Repository = "https://github.com/Trust-Code/python-boleto"
+"Bug Tracker" = "https://github.com/Trust-Code/python-boleto/issues"
+
+[project.scripts]
+pdf_pyboleto_sample = "bin.pdf_pyboleto_sample:main"
+html_pyboleto_sample = "bin.html_pyboleto_sample:main"
+
+[tool.setuptools]
+zip-safe = false
+packages = ["pyboleto", "pyboleto.bank", "tests"]
+
+[tool.setuptools.package-data]
+pyboleto = ["media/*.jpg", "media/*.png", "templates/*.html"]
+tests = ["xml/*.xml"]
+
+[tool.setuptools.dynamic]
+version = {attr = "pyboleto.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["pyboleto"]
+omit = ["*/tests/*", "*/test_*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
