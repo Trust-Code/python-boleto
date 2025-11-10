@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from datetime import date
 from pyboleto.data import BoletoData, CustomProperty
 
 
@@ -15,8 +16,9 @@ class BoletoSicoob(BoletoData):
 
     carteira = CustomProperty('carteira', 1)
 
-    def __init__(self):
+    def __init__(self, use_dv=False):
         super(BoletoSicoob, self).__init__()
+        self.use_dv = use_dv  # False para compatibilidade com mudanças 2025 (DV opcional)
 
         self.codigo_banco = "756"
         self.logo_image = "logo_sicoob.jpg"
@@ -35,35 +37,56 @@ class BoletoSicoob(BoletoData):
 
     @property
     def dv_nosso_numero(self):
-        composto = "%4s%10s%7s" % (self.agencia_cedente,
+        if not self.use_dv:
+            return ''
+        composto = "%4s%10s%7s" % (self.agencia_cedente.zfill(4),
                                    self.codigo_beneficiario.zfill(10),
-                                   self.nosso_numero)
+                                   self.format_nosso_numero())
         constante = '319731973197319731973'
         soma = 0
         for i in range(21):
             soma += int(composto[i]) * int(constante[i])
         resto = soma % 11
-        return '0' if (resto == 1 or resto == 0) else 11 - resto
+        return '0' if (resto == 1 or resto == 0) else str(11 - resto)
 
     @property
     def agencia_conta_cedente(self):
         return "%s/%s" % (self.agencia_cedente, self.codigo_beneficiario)
 
     def format_nosso_numero(self):
-        return "%8s-%1s" % (self.nosso_numero,
-                            self.dv_nosso_numero)
+        if self.use_dv:
+            return self.nosso_numero.zfill(7)
+        else:
+            return self.nosso_numero.zfill(8)
+
+    @property
+    def nosso_numero_formatado(self):
+        nn = self.format_nosso_numero()
+        dv = self.dv_nosso_numero
+        return nn if not self.use_dv else "%s-%s" % (nn, dv)
 
     @property
     def codigo_dv_banco(self):
-        return self.codigo_banco
+        return '756-0'
+
+    @property
+    def fator_vencimento(self):
+        if not self.data_vencimento:
+            return '0000'  # Sem vencimento, conforme PDF
+        if self.data_vencimento < date(2025, 2, 22):
+            return (self.data_vencimento - date(1997, 10, 7)).days
+        else:
+            return (self.data_vencimento - date(2025, 2, 22)).days + 1000
 
     @property
     def campo_livre(self):
-        content = "%1s%4s%2s%7s%7s%1s%3s" % (self.carteira,
-                                             self.agencia_cedente.strip(),
-                                             self.modalidade,
-                                             self.codigo_beneficiario,
-                                             self.nosso_numero[:7],
-                                             self.dv_nosso_numero,
-                                             '001')
+        nn = self.format_nosso_numero()
+        dv = self.dv_nosso_numero
+        nn_completo = nn + dv
+        content = "%1s%4s%2s%7s%8s%3s" % (self.carteira,
+                                          self.agencia_cedente.zfill(4),
+                                          self.modalidade.zfill(2),
+                                          self.codigo_beneficiario.zfill(7),
+                                          nn_completo,
+                                          '001')
         return content
