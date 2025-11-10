@@ -137,7 +137,7 @@ class BoletoPDF(object):
         self.pdf_canvas.drawString(
             self.space,
             (((linha_inicial + 0) * self.height_line)) + self.space,
-            boleto_dados.format_nosso_numero()
+            boleto_dados.nosso_numero_formatado
         )
         self.pdf_canvas.drawString(
             self.width_canhoto - (35 * mm) + self.space,
@@ -359,7 +359,7 @@ class BoletoPDF(object):
         self.pdf_canvas.drawString(
             self.width - (30 * mm) - (35 * mm) - (40 * mm) + self.space,
             (((linha_inicial + 1) * self.height_line)) + self.space,
-            boleto_dados.format_nosso_numero()
+            boleto_dados.nosso_numero_formatado
         )
         self.pdf_canvas.drawString(
             self.width - (30 * mm) - (35 * mm) + self.space,
@@ -687,7 +687,7 @@ class BoletoPDF(object):
         self.pdf_canvas.drawRightString(
             self.width - 2 * self.space,
             y + self.space,
-            boleto_dados.format_nosso_numero()
+            boleto_dados.nosso_numero_formatado
         )
         self.pdf_canvas.setFont('Helvetica', self.font_size_title)
 
