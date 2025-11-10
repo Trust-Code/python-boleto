@@ -22,7 +22,7 @@ class TestBancoSicoob(BoletoTestCase):
             d.valor_documento = 97.50
             d.nosso_numero = '3'
             d.numero_documento = '1212/1'
-        self.dados.append(d)
+            self.dados.append(d)
 
     @unittest.skip("Não Implementado")
     def test_linha_digitavel(self):
