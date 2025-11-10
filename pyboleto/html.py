@@ -113,7 +113,7 @@ class BoletoHTML(object):
         data_vencimento = boletoDados.data_vencimento
         tpl_data['data_vencimento'] = data_vencimento.strftime('%d/%m/%Y')
         tpl_data['sacado'] = boletoDados.sacado[0]
-        tpl_data['nosso_numero_format'] = boletoDados.format_nosso_numero()
+        tpl_data['nosso_numero_format'] = boletoDados.nosso_numero_formatado
         tpl_data['numero_documento'] = boletoDados.numero_documento
 
         data_documento = boletoDados.data_documento
@@ -179,7 +179,7 @@ class BoletoHTML(object):
 
         data_process = boletoDados.data_processamento
         tpl_data['data_processamento'] = data_process.strftime('%d/%m/%Y')
-        tpl_data['nosso_numero_format'] = boletoDados.format_nosso_numero()
+        tpl_data['nosso_numero_format'] = boletoDados.nosso_numero_formatado
         tpl_data['carteira'] = boletoDados.carteira
         tpl_data['especie'] = boletoDados.especie
         tpl_data['quantidade'] = boletoDados.quantidade
@@ -189,6 +189,14 @@ class BoletoHTML(object):
 
         valor_doc = self._formataValorParaExibir(boletoDados.valor_documento)
         tpl_data['valor_documento'] = valor_doc
+
+        # Adiciona valor_desconto para evitar KeyError no template
+        valor_desc = self._formataValorParaExibir(boletoDados.valor_desconto)
+        tpl_data['valor_desconto'] = valor_desc
+
+        # Adiciona valor_cobrado (geralmente igual ao valor_documento)
+        valor_cobrado = self._formataValorParaExibir(boletoDados.valor_documento)
+        tpl_data['valor_cobrado'] = valor_cobrado
 
         # Instruções
         tpl_data['instrucoes'] = ''

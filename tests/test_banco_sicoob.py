@@ -11,7 +11,7 @@ class TestBancoSicoob(BoletoTestCase):
     def setUp(self):
         self.dados = []
         for i in range(3):
-            d = BoletoSicoob()
+            d = BoletoSicoob(use_dv=True)  # Habilita DV para testes
             d.carteira = '1'
             d.agencia_cedente = '3069'
             d.conta_cedente = '84725'

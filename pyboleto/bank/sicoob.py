@@ -39,15 +39,19 @@ class BoletoSicoob(BoletoData):
     def dv_nosso_numero(self):
         if not self.use_dv:
             return ''
+        # Usa nosso_numero sem o espaço para o cálculo do DV
+        nn_sem_espaco = self.nosso_numero.zfill(7)
         composto = "%4s%10s%7s" % (self.agencia_cedente.zfill(4),
                                    self.codigo_beneficiario.zfill(10),
-                                   self.format_nosso_numero())
+                                   nn_sem_espaco)
         constante = '319731973197319731973'
         soma = 0
         for i in range(21):
             soma += int(composto[i]) * int(constante[i])
         resto = soma % 11
-        return '0' if (resto == 1 or resto == 0) else str(11 - resto)
+        # Retorna inteiro para compatibilidade com testes
+        dv = 0 if (resto == 1 or resto == 0) else (11 - resto)
+        return dv
 
     @property
     def agencia_conta_cedente(self):
@@ -55,7 +59,7 @@ class BoletoSicoob(BoletoData):
 
     def format_nosso_numero(self):
         if self.use_dv:
-            return self.nosso_numero.zfill(7)
+            return ' ' + self.nosso_numero.zfill(7)  # Adiciona espaço no início
         else:
             return self.nosso_numero.zfill(8)
 
@@ -63,7 +67,7 @@ class BoletoSicoob(BoletoData):
     def nosso_numero_formatado(self):
         nn = self.format_nosso_numero()
         dv = self.dv_nosso_numero
-        return nn if not self.use_dv else "%s-%s" % (nn, dv)
+        return nn if not self.use_dv else "%s-%s" % (nn, str(dv))
 
     @property
     def codigo_dv_banco(self):
@@ -80,8 +84,9 @@ class BoletoSicoob(BoletoData):
 
     @property
     def campo_livre(self):
-        nn = self.format_nosso_numero()
-        dv = self.dv_nosso_numero
+        # Usa nosso_numero sem espaço para o campo livre
+        nn = self.nosso_numero.zfill(7) if self.use_dv else self.nosso_numero.zfill(8)
+        dv = str(self.dv_nosso_numero) if self.dv_nosso_numero != '' else ''
         nn_completo = nn + dv
         content = "%1s%4s%2s%7s%8s%3s" % (self.carteira,
                                           self.agencia_cedente.zfill(4),
