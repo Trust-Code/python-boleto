@@ -19,6 +19,9 @@ class BoletoException(Exception):
 
 
 _EPOCH = datetime.date(1997, 10, 7)
+# Nova época para o segundo período (conforme FEBRABAN)
+# A partir de 22/02/2025, o fator de vencimento reinicia em 1000
+_EPOCH_NEW = datetime.date(2025, 2, 22)
 
 
 class CustomProperty(object):
@@ -211,11 +214,23 @@ class BoletoData(object):
                      value,
                      len(value)))
 
-        due_date_days = (self.data_vencimento - _EPOCH).days
-        if not (9999 >= due_date_days >= 0):
-            raise TypeError(
-                "Invalid date, must be between 1997/07/01 and "
-                "2024/11/15")
+        # Cálculo do fator de vencimento conforme FEBRABAN
+        # Período 1: 07/10/1997 a 21/02/2025 (dias 0000 a 9999)
+        # Período 2: A partir de 22/02/2025 (dias 1000 a 9999, reinicia ciclo)
+        if self.data_vencimento >= _EPOCH_NEW:
+            # Período 2: Usa nova época e adiciona offset de 1000
+            due_date_days = (self.data_vencimento - _EPOCH_NEW).days + 1000
+            if not (1000 <= due_date_days <= 9999):
+                raise TypeError(
+                    "Invalid date for period 2, must be between 2025/02/22 and "
+                    "2049/09/08 (days 1000-9999)")
+        else:
+            # Período 1: Usa época original
+            due_date_days = (self.data_vencimento - _EPOCH).days
+            if not (0 <= due_date_days <= 9999):
+                raise TypeError(
+                    "Invalid date for period 1, must be between 1997/10/07 and "
+                    "2025/02/21 (days 0-9999)")
         num = "%s%1s%04d%010d%24s" % (self.codigo_banco,
                                       self.moeda,
                                       due_date_days,
