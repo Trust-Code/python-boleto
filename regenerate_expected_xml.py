@@ -74,29 +74,26 @@ def pdftoxml(filename, output):
             print("   - Formato de PDF incompatível")
             return False
 
-        # Tentar parsear XML para validar
+        # Salvar XML exatamente como pdftohtml retorna (sem processamento)
+        # Isso é importante para manter a codificação e formato originais
         try:
-            root = fromstring(result.stdout)
-            indent(root)  # Formatar com indentação
-
-            # Salvar XML formatado
             with open(output, 'w', encoding='utf-8') as f:
-                f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
-                f.write(tostring(root, encoding='unicode'))
+                f.write(result.stdout)
 
             # Verificar tamanho do XML gerado
             xml_size = os.path.getsize(output)
             print(f"✓ XML gerado com sucesso: {os.path.basename(output)} ({xml_size} bytes)")
+
+            # Validar se é XML válido (sem modificar)
+            try:
+                fromstring(result.stdout)
+            except Exception as e:
+                print(f"⚠ Aviso: XML pode estar malformado: {e}")
+
             return True
 
         except Exception as e:
-            print(f"❌ ERRO ao parsear XML: {e}")
-            print("   O pdftohtml gerou XML inválido.")
-            # Salvar saída bruta para debug
-            debug_file = output + '.debug.txt'
-            with open(debug_file, 'w', encoding='utf-8') as f:
-                f.write(result.stdout)
-            print(f"   Saída salva em: {debug_file}")
+            print(f"❌ ERRO ao salvar XML: {e}")
             return False
 
     except FileNotFoundError:
