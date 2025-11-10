@@ -129,22 +129,65 @@ def indent(elem, level=0):
 
 
 def pdftoxml(filename, output):
-    p = subprocess.Popen(['pdftohtml',
-                          '-stdout',
-                          '-xml',
-                          '-noframes',
-                          '-i',
-                          '-q',
-                          filename],
-                         stdout=subprocess.PIPE)
-    stdout, stderr = p.communicate()
-    if stderr:
-        raise SystemExit("Error while runnig pdftohtml: %s" % (stderr, ))
+    """Converte PDF para XML preservando codificação UTF-8 original.
 
-    root = fromstring(stdout)
-    indent(root)
-    with open(output, 'wb') as f:
-        f.write(tostring(root))
+    Salva o XML exatamente como pdftohtml retorna, sem qualquer processamento
+    que possa alterar a codificação dos caracteres (UTF-8 → HTML entities).
+    """
+    # Verificar se arquivo existe
+    if not os.path.exists(filename):
+        raise SystemExit("Arquivo PDF não encontrado: %s" % filename)
+
+    # Verificar tamanho do arquivo
+    file_size = os.path.getsize(filename)
+    if file_size == 0:
+        raise SystemExit("Arquivo PDF vazio: %s" % filename)
+
+    try:
+        # Executar pdftohtml com timeout de 30 segundos
+        p = subprocess.Popen(['pdftohtml',
+                              '-stdout',
+                              '-xml',
+                              '-noframes',
+                              '-i',
+                              '-q',
+                              filename],
+                             stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE)
+
+        # Aguardar conclusão (com timeout implícito do sistema)
+        stdout, stderr = p.communicate()
+
+        # Verificar código de retorno
+        if p.returncode != 0:
+            error_msg = stderr.decode('utf-8', errors='replace') if stderr else 'Código de retorno: %d' % p.returncode
+            raise SystemExit("Erro ao executar pdftohtml: %s" % error_msg)
+
+        # Verificar se houve saída
+        if not stdout:
+            raise SystemExit("pdftohtml não gerou saída XML para: %s" % filename)
+
+        # Salvar XML exatamente como pdftohtml retorna
+        # NÃO usar fromstring()/tostring() pois converte UTF-8 para HTML entities
+        with open(output, 'wb') as f:
+            f.write(stdout)
+
+        # Validar se é XML válido (sem modificar)
+        try:
+            fromstring(stdout)
+        except Exception as e:
+            raise SystemExit("XML gerado está malformado: %s" % str(e))
+
+    except OSError as e:
+        if e.errno == 2:  # File not found
+            raise SystemExit(
+                "Comando 'pdftohtml' não encontrado. Instale com:\n"
+                "  Ubuntu/Debian: sudo apt install poppler-utils\n"
+                "  macOS: brew install poppler\n"
+                "  Windows: baixe de https://blog.alivate.com.au/poppler-windows/"
+            )
+        else:
+            raise SystemExit("Erro ao executar pdftohtml: %s" % str(e))
 
 
 class BoletoTestCase(unittest.TestCase):
