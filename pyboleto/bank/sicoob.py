@@ -33,14 +33,17 @@ class BoletoSicoob(BoletoData):
 
     @property
     def modalidade(self):
-        # Sicoob usa sempre modalidade 03 para carteira registrada
-        # Independente do valor da carteira (1 ou 3)
-        return '03'
+        # Sicoob tem dois padrões:
+        # - use_dv=True (padrão 2025+): sempre '03'
+        # - use_dv=False (padrão anterior): '01' se carteira='1', '03' se carteira='3'
+        if self.use_dv:
+            return '03'
+        else:
+            return '01' if self.carteira == '1' else '03'
 
     @property
     def dv_nosso_numero(self):
-        if not self.use_dv:
-            return ''
+        # DV sempre é calculado para o campo livre do código de barras
         # Usa nosso_numero sem o espaço para o cálculo do DV
         nn_sem_espaco = self.nosso_numero.zfill(7)
         composto = "%4s%10s%7s" % (self.agencia_cedente.zfill(4),
@@ -60,16 +63,18 @@ class BoletoSicoob(BoletoData):
         return "%s/%s" % (self.agencia_cedente, self.codigo_beneficiario)
 
     def format_nosso_numero(self):
+        # Formata apenas o número base (sem DV)
         if self.use_dv:
-            return ' ' + self.nosso_numero.zfill(7)  # Adiciona espaço no início
+            return ' ' + self.nosso_numero.zfill(7)  # Formato 2025+: espaço inicial + zeros
         else:
-            return self.nosso_numero.zfill(8)
+            return self.nosso_numero.lstrip('0') or '0'  # Formato padrão: sem espaço, sem zeros à esquerda
 
     @property
     def nosso_numero_formatado(self):
+        # Sempre inclui o DV na formatação
         nn = self.format_nosso_numero()
         dv = self.dv_nosso_numero
-        return nn if not self.use_dv else "%s-%s" % (nn, str(dv))
+        return "%s-%s" % (nn, str(dv))
 
     @property
     def codigo_dv_banco(self):
@@ -86,13 +91,15 @@ class BoletoSicoob(BoletoData):
 
     @property
     def campo_livre(self):
-        # Usa nosso_numero sem espaço para o campo livre
-        nn = self.nosso_numero.zfill(7) if self.use_dv else self.nosso_numero.zfill(8)
-        dv = str(self.dv_nosso_numero) if self.dv_nosso_numero != '' else ''
+        # Nosso número sempre é 7 dígitos + 1 DV = 8 dígitos no campo livre
+        nn = self.nosso_numero.zfill(7)
+        dv = str(self.dv_nosso_numero)
         nn_completo = nn + dv
-        # Primeiro dígito do campo livre é sempre '3' para Sicoob (código da modalidade)
-        # independente do valor da carteira (1 ou 3)
-        content = "%1s%4s%2s%7s%8s%3s" % ('3',
+        # Primeiro dígito do campo livre depende do padrão:
+        # - use_dv=True (padrão 2025+): sempre '3'
+        # - use_dv=False (padrão anterior): usa valor da carteira ('1' ou '3')
+        primeiro_digito = '3' if self.use_dv else self.carteira
+        content = "%1s%4s%2s%7s%8s%3s" % (primeiro_digito,
                                           self.agencia_cedente.zfill(4),
                                           self.modalidade.zfill(2),
                                           self.codigo_beneficiario.zfill(7),
