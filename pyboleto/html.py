@@ -123,6 +123,9 @@ class BoletoHTML(object):
         valor_doc = self._formataValorParaExibir(boletoDados.valor_documento)
         tpl_data['valor_documento'] = valor_doc
 
+        valor_desc = self._formataValorParaExibir(boletoDados.valor_desconto)
+        tpl_data['valor_desconto'] = valor_desc
+
         # Demonstrativo
         tpl_data['demonstrativo'] = ''
         for dm in boletoDados.demonstrativo:

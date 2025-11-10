@@ -25,6 +25,10 @@ class BoletoSicoob(BoletoData):
         self.local_pagamento = 'Pagável Preferencialmente nas Cooperativas ' +\
             'da Rede Sicoob ou Qualquer Banco até o Vencimento.'
 
+        # Evita KeyError no template HTML
+        if not hasattr(self, "valor_desconto"):
+            self.valor_desconto = "0,00"
+
     @property
     def modalidade(self):
         return '01' if self.carteira == '1' else '03'
