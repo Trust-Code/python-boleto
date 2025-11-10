@@ -129,22 +129,39 @@ def indent(elem, level=0):
 
 
 def pdftoxml(filename, output):
-    p = subprocess.Popen(['pdftohtml',
-                          '-stdout',
-                          '-xml',
-                          '-noframes',
-                          '-i',
-                          '-q',
-                          filename],
-                         stdout=subprocess.PIPE)
-    stdout, stderr = p.communicate()
-    if stderr:
-        raise SystemExit("Error while runnig pdftohtml: %s" % (stderr, ))
+    if not os.path.exists(filename):
+        print(f"Erro: Arquivo não encontrado: {filename}")
+        return
+    
+    print(f"Convertendo: {filename} → {output}")
+    
+    # Comando completo
+    cmd = ['pdftohtml', '-xml', '-noframes', '-i', '-q', '-stdout', filename]
+    print(f"Executando: {' '.join(cmd)}")
+    
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        
+        if result.returncode != 0:
+            print("Erro no pdftohtml:")
+            print(result.stderr.strip() or "Nenhum erro detalhado (verifique o PDF).")
+            return
+        
+        if not result.stdout.strip():
+            print("Aviso: Saída vazia. O PDF pode estar corrompido ou protegido.")
+            return
+        
+        root = fromstring(result.stdout)
+        indent(root)
+        
+        with open(output, 'w', encoding='utf-8') as f:
+            f.write(tostring(root, encoding='unicode', xml_declaration=True))
+        
+        print(f"Sucesso! XML salvo em: {output}")
+        
+    except Exception as e:
+        print(f"Erro inesperado: {e}")
 
-    root = fromstring(stdout)
-    indent(root)
-    with open(output, 'wb') as f:
-        f.write(tostring(root))
 
 
 class BoletoTestCase(unittest.TestCase):
