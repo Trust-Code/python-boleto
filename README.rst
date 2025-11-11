@@ -153,6 +153,37 @@ Para instalar a versão estável do PyPI (dentro do venv)::
 **Nota:** O comando ``python setup.py install`` está deprecado desde 2021.
 Use sempre ``pip install`` ao invés de executar setup.py diretamente.
 
+.. _pyboleto-development:
+
+Ambiente de Desenvolvimento
+============================
+
+Durante o desenvolvimento, você pode precisar reinstalar o pacote após fazer alterações no código.
+
+Reinstalação Forçada (Desenvolvimento)
+---------------------------------------
+
+**Dentro do ambiente virtual (Recomendado):**
+
+::
+
+    $ source venv/bin/activate
+    (venv) $ pip install -e . --force-reinstall
+
+**Fora do ambiente virtual (Ubuntu 24.04+/Debian 12+):**
+
+Se você não está usando venv e precisa forçar a reinstalação:
+
+::
+
+    $ pip3 install --user -e . --break-system-packages --force-reinstall
+
+**⚠️ Avisos:**
+
+- A flag ``--break-system-packages`` sobrepõe a proteção do sistema e deve ser usada com cautela
+- Use sempre venv quando possível para evitar conflitos com pacotes do sistema
+- A flag ``--force-reinstall`` remove e reinstala o pacote e suas dependências
+
 .. _pyboleto-unittests:
 
 Executando Testes
