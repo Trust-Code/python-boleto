@@ -192,11 +192,32 @@ def pdftoxml(filename, output):
 
 class BoletoTestCase(unittest.TestCase):
     def _get_expected(self, bank, generated, f_type='xml'):
+        # Extract test class suffix to create unique expected file names
+        # For example: TestBancoSicoobSkippers -> BoletoSicoob-Skippers
+        test_class_name = self.__class__.__name__
+
+        # Bank class name pattern: Boleto<BankName> (e.g., BoletoSicoob)
+        # Test class name pattern: TestBanco<BankName><Suffix> (e.g., TestBancoSicoobSkippers)
+        # Extract bank name without "Boleto" prefix
+        if bank.startswith('Boleto'):
+            bank_name = bank[6:]  # Remove "Boleto" prefix
+        else:
+            bank_name = bank
+
+        expected_prefix = 'TestBanco' + bank_name
+        if test_class_name.startswith(expected_prefix) and len(test_class_name) > len(expected_prefix):
+            # There's a suffix (like "Skippers" or "Vox")
+            suffix = test_class_name[len(expected_prefix):]
+            bank_with_suffix = bank + '-' + suffix
+        else:
+            # No suffix, use just the bank name for backward compatibility
+            bank_with_suffix = bank
+
         fname = os.path.join(
             os.path.dirname(pyboleto.__file__),
-            "..", "tests", f_type, bank + '-expected.' + f_type)
+            "..", "tests", f_type, bank_with_suffix + '-expected.' + f_type)
         if not os.path.exists(fname):
-            with open(fname, 'wb') as f:
+            with open(fname, 'w') as f:
                 with open(generated) as g:
                     f.write(g.read())
         return fname
