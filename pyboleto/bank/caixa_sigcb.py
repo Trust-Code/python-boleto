@@ -37,3 +37,7 @@ class BoletoCaixaSigcb(BoletoData):
 
     def format_nosso_numero(self):
         return self.nosso_numero
+
+    @property
+    def nosso_numero_formatado(self):
+        return self.format_nosso_numero()

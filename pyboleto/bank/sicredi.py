@@ -44,6 +44,11 @@ class BoletoSicredi(BoletoData):
     def format_nosso_numero(self):
         return "%s/%s-%s" % (self.nosso_numero[:2], self.nosso_numero[2:],
                                 self.dv_nosso_numero)
+
+    @property
+    def nosso_numero_formatado(self):
+        return self.format_nosso_numero()
+
     @property
     def campo_livre(self):
         content = "1%s%s%s%s%s%s%s" % (self.carteira,
