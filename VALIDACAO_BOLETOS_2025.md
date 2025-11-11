@@ -547,7 +547,7 @@ Todas as implementações de boletos estão **funcionalmente corretas** e seguem
 
 ### Impacto das Pendências
 
-**BAIXO**: As pendências NÃO afetam a geração correta dos boletos. São apenas problemas de rendering HTML/PDF e validação automática de testes. Os boletos podem ser gerados e utilizados normalmente.
+**BAIXO**: As pendências identificadas são não críticas e relacionadas apenas a melhorias de compatibilidade com templates HTML/PDF, não afetando a funcionalidade principal de geração de boletos válidos.
 
 ### Recomendação Final
 

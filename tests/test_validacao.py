@@ -10,11 +10,11 @@ class TestValidacaoDatas(unittest.TestCase):
 
     def setUp(self):
         self.boleto = BoletoData()
-        self.boleto.data_vencimento = datetime.date(2024, 12, 31)
+        self.boleto.data_vencimento = datetime.date(2026, 12, 31)
 
     def test_data_desconto_valida_antes_vencimento(self):
         """Desconto com data anterior ao vencimento deve ser válido"""
-        self.boleto.data_desconto = datetime.date(2024, 12, 25)
+        self.boleto.data_desconto = datetime.date(2026, 12, 25)
         # Não deve lançar exceção
         self.boleto.validar_datas()
 
@@ -26,7 +26,7 @@ class TestValidacaoDatas(unittest.TestCase):
 
     def test_data_desconto_invalida_depois_vencimento(self):
         """Desconto com data posterior ao vencimento deve ser inválido"""
-        self.boleto.data_desconto = datetime.date(2025, 1, 5)
+        self.boleto.data_desconto = datetime.date(2027, 1, 5)
         with self.assertRaises(BoletoException) as cm:
             self.boleto.validar_datas()
         self.assertIn('data_desconto', str(cm.exception))
@@ -35,33 +35,33 @@ class TestValidacaoDatas(unittest.TestCase):
     def test_data_desconto_sem_vencimento(self):
         """Desconto sem data de vencimento deve ser inválido"""
         self.boleto.data_vencimento = None
-        self.boleto.data_desconto = datetime.date(2024, 12, 25)
+        self.boleto.data_desconto = datetime.date(2026, 12, 25)
         with self.assertRaises(BoletoException) as cm:
             self.boleto.validar_datas()
         self.assertIn('data_vencimento deve ser informada', str(cm.exception))
 
     def test_data_desconto_tipo_invalido(self):
         """Data de desconto deve ser datetime.date"""
-        self.boleto.data_desconto = "2024-12-25"
+        self.boleto.data_desconto = "2026-12-25"
         with self.assertRaises(BoletoException) as cm:
             self.boleto.validar_datas()
         self.assertIn('datetime.date', str(cm.exception))
 
     def test_data_multa_valida_igual_vencimento(self):
         """Multa com data igual ao vencimento deve ser válida"""
-        self.boleto.data_multa = datetime.date(2024, 12, 31)
+        self.boleto.data_multa = datetime.date(2026, 12, 31)
         # Não deve lançar exceção
         self.boleto.validar_datas()
 
     def test_data_multa_valida_depois_vencimento(self):
         """Multa com data posterior ao vencimento deve ser válida"""
-        self.boleto.data_multa = datetime.date(2025, 1, 1)
+        self.boleto.data_multa = datetime.date(2027, 1, 1)
         # Não deve lançar exceção
         self.boleto.validar_datas()
 
     def test_data_multa_invalida_antes_vencimento(self):
         """Multa com data anterior ao vencimento deve ser inválida"""
-        self.boleto.data_multa = datetime.date(2024, 12, 25)
+        self.boleto.data_multa = datetime.date(2026, 12, 25)
         with self.assertRaises(BoletoException) as cm:
             self.boleto.validar_datas()
         self.assertIn('data_multa', str(cm.exception))
@@ -70,33 +70,33 @@ class TestValidacaoDatas(unittest.TestCase):
     def test_data_multa_sem_vencimento(self):
         """Multa sem data de vencimento deve ser inválida"""
         self.boleto.data_vencimento = None
-        self.boleto.data_multa = datetime.date(2025, 1, 1)
+        self.boleto.data_multa = datetime.date(2027, 1, 1)
         with self.assertRaises(BoletoException) as cm:
             self.boleto.validar_datas()
         self.assertIn('data_vencimento deve ser informada', str(cm.exception))
 
     def test_data_multa_tipo_invalido(self):
         """Data de multa deve ser datetime.date"""
-        self.boleto.data_multa = "2025-01-01"
+        self.boleto.data_multa = "2027-01-01"
         with self.assertRaises(BoletoException) as cm:
             self.boleto.validar_datas()
         self.assertIn('datetime.date', str(cm.exception))
 
     def test_data_juros_valida_igual_vencimento(self):
         """Juros com data igual ao vencimento deve ser válido"""
-        self.boleto.data_juros = datetime.date(2024, 12, 31)
+        self.boleto.data_juros = datetime.date(2026, 12, 31)
         # Não deve lançar exceção
         self.boleto.validar_datas()
 
     def test_data_juros_valida_depois_vencimento(self):
         """Juros com data posterior ao vencimento deve ser válido"""
-        self.boleto.data_juros = datetime.date(2025, 1, 1)
+        self.boleto.data_juros = datetime.date(2027, 1, 1)
         # Não deve lançar exceção
         self.boleto.validar_datas()
 
     def test_data_juros_invalida_antes_vencimento(self):
         """Juros com data anterior ao vencimento deve ser inválido"""
-        self.boleto.data_juros = datetime.date(2024, 12, 25)
+        self.boleto.data_juros = datetime.date(2026, 12, 25)
         with self.assertRaises(BoletoException) as cm:
             self.boleto.validar_datas()
         self.assertIn('data_juros', str(cm.exception))
@@ -105,14 +105,14 @@ class TestValidacaoDatas(unittest.TestCase):
     def test_data_juros_sem_vencimento(self):
         """Juros sem data de vencimento deve ser inválido"""
         self.boleto.data_vencimento = None
-        self.boleto.data_juros = datetime.date(2025, 1, 1)
+        self.boleto.data_juros = datetime.date(2027, 1, 1)
         with self.assertRaises(BoletoException) as cm:
             self.boleto.validar_datas()
         self.assertIn('data_vencimento deve ser informada', str(cm.exception))
 
     def test_data_juros_tipo_invalido(self):
         """Data de juros deve ser datetime.date"""
-        self.boleto.data_juros = "2025-01-01"
+        self.boleto.data_juros = "2027-01-01"
         with self.assertRaises(BoletoException) as cm:
             self.boleto.validar_datas()
         self.assertIn('datetime.date', str(cm.exception))
@@ -307,19 +307,19 @@ class TestValidacaoCompleta(unittest.TestCase):
 
     def setUp(self):
         self.boleto = BoletoData()
-        self.boleto.data_vencimento = datetime.date(2024, 12, 31)
+        self.boleto.data_vencimento = datetime.date(2026, 12, 31)
 
     def test_validacao_completa_sucesso(self):
         """Validação completa com todos os campos válidos"""
-        self.boleto.data_desconto = datetime.date(2024, 12, 25)
+        self.boleto.data_desconto = datetime.date(2026, 12, 25)
         self.boleto.tipo_desconto = 2
         self.boleto.percentual_desconto = 5.0
 
-        self.boleto.data_multa = datetime.date(2025, 1, 1)
+        self.boleto.data_multa = datetime.date(2027, 1, 1)
         self.boleto.tipo_multa = 2
         self.boleto.percentual_multa = 2.0
 
-        self.boleto.data_juros = datetime.date(2025, 1, 1)
+        self.boleto.data_juros = datetime.date(2027, 1, 1)
         self.boleto.tipo_juros = 2
         self.boleto.taxa_juros = 1.0
 
@@ -328,7 +328,7 @@ class TestValidacaoCompleta(unittest.TestCase):
 
     def test_validacao_completa_erro_data(self):
         """Validação completa com erro em data"""
-        self.boleto.data_desconto = datetime.date(2025, 1, 5)
+        self.boleto.data_desconto = datetime.date(2027, 1, 5)
         self.boleto.tipo_desconto = 2
         self.boleto.percentual_desconto = 5.0
 
@@ -338,7 +338,7 @@ class TestValidacaoCompleta(unittest.TestCase):
 
     def test_validacao_completa_erro_tipo(self):
         """Validação completa com erro em tipo"""
-        self.boleto.data_desconto = datetime.date(2024, 12, 25)
+        self.boleto.data_desconto = datetime.date(2026, 12, 25)
         self.boleto.tipo_desconto = 2
         # Falta percentual_desconto
 
