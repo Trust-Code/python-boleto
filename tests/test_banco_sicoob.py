@@ -49,8 +49,8 @@ class TestBancoSicoobSkippers(BoletoTestCase):
     def setUp(self):
         # Boleto SKIPPERS - padrão clássico (use_dv=False)
         d = BoletoSicoob(use_dv=False)
-        d.cedente = "ESCOLA SKIPPER'S BILINGUE DE EDUCACAO INFANTIL E E"
-        d.cedente_documento = "35.313.823/0001-51"
+        d.cedente = "Escola Exemplo de Educacao Infantil LTDA"
+        d.cedente_documento = "11.222.333/0001-81"
         d.agencia_cedente = '3175'
         d.conta_cedente = '1063679'
         d.codigo_beneficiario = '559610'
@@ -62,9 +62,9 @@ class TestBancoSicoobSkippers(BoletoTestCase):
         d.data_processamento = datetime.date(2025, 10, 21)
         d.valor_documento = 1389.50
         d.sacado = [
-            "M&S DO BRASIL LTDA - CNPJ: 05.230.380/0001-74",
-            "RUA PROFESSOR MARCIANO TAO 399 - SANTA LUZIA",
-            "SETE LAGOAS - MG - CEP: 35700-063"
+            "Empresa Teste LTDA - CNPJ: 11.444.777/0001-61",
+            "RUA EXEMPLO, 456 - CENTRO",
+            "Cidade Teste - MG - CEP: 12345-678"
         ]
 
         self.dados = [d]
@@ -117,8 +117,8 @@ class TestBancoSicoobVox(BoletoTestCase):
     def setUp(self):
         # Boleto VOX - padrão clássico (use_dv=False)
         d = BoletoSicoob(use_dv=False)
-        d.cedente = 'UWBR Vox Telecomunicacoes S/A'
-        d.cedente_documento = "12.105.570/0001-25"
+        d.cedente = 'Empresa Exemplo Telecom S/A'
+        d.cedente_documento = "00.000.000/0001-91"
         d.agencia_cedente = '4092'
         d.conta_cedente = '0'
         d.codigo_beneficiario = '834467'
@@ -130,9 +130,9 @@ class TestBancoSicoobVox(BoletoTestCase):
         d.data_processamento = datetime.date(2025, 5, 7)
         d.valor_documento = 51.23
         d.sacado = [
-            "MAXWELL DA SILVA OLIVEIRA - CPF: 850.761.716-68",
-            "RUA PRESIDENTE KENNEDY, 126 - PAPAVENTO",
-            "Sete Lagoas - MG - CEP: 35700-483"
+            "João da Silva Teste - CPF: 111.444.777-35",
+            "RUA EXEMPLO, 123 - CENTRO",
+            "Cidade Teste - MG - CEP: 12345-678"
         ]
 
         self.dados = [d]

@@ -29,11 +29,11 @@ def gerar_boleto_skippers():
     boleto = BoletoSicoob(use_dv=False)
 
     # Dados do beneficiário (ESCOLA SKIPPER'S)
-    boleto.cedente = "ESCOLA SKIPPER'S BILINGUE DE EDUCACAO INFANTIL E E"
-    boleto.cedente_documento = "35.313.823/0001-51"
+    boleto.cedente = "Escola Exemplo de Educacao Infantil LTDA"
+    boleto.cedente_documento = "11.222.333/0001-81"
     boleto.cedente_endereco = (
-        "POLICENAS MASCARENHAS 355 - SAO GERALDO - "
-        "Sete Lagoas/MG - CEP: 35700-184"
+        "Rua das Escolas, 100 - Centro - "
+        "Cidade Teste/MG - CEP: 12345-678"
     )
 
     # Dados bancários
@@ -57,7 +57,7 @@ def gerar_boleto_skippers():
     # Instruções
     boleto.instrucoes = [
         "Mensalidade - 2 Periodo B - 11a",
-        "ALICE FERREIRA CRUZ E OLIVEIRA",
+        "Aluno Teste",
         "DESCONTO DE R$ 69,48 ATE 05/11/2025",
         "APOS VENCIMENTO MULTA DE R$ 27,79",
         "APOS VENCIMENTO JUROS DE R$ 0,48 AO DIA",
@@ -66,14 +66,14 @@ def gerar_boleto_skippers():
     # Demonstrativo
     boleto.demonstrativo = [
         "Mensalidade - 2 Periodo B - 11a",
-        "ALICE FERREIRA CRUZ E OLIVEIRA",
+        "Aluno Teste",
     ]
 
     # Dados do sacado (pagador)
     boleto.sacado = [
-        "M&S DO BRASIL LTDA - CNPJ: 05.230.380/0001-74",
-        "RUA PROFESSOR MARCIANO TAO 399 - SANTA LUZIA",
-        "SETE LAGOAS - MG - CEP: 35700-063"
+        "Empresa Teste LTDA - CNPJ: 11.444.777/0001-61",
+        "RUA EXEMPLO, 456 - CENTRO",
+        "Cidade Teste - MG - CEP: 12345-678"
     ]
 
     return boleto

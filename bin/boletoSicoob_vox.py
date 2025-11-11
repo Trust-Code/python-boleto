@@ -29,11 +29,11 @@ def gerar_boleto_vox():
     boleto = BoletoSicoob(use_dv=False)
 
     # Dados do beneficiário (UWBR VOX)
-    boleto.cedente = 'UWBR Vox Telecomunicacoes S/A'
-    boleto.cedente_documento = "12.105.570/0001-25"
+    boleto.cedente = 'Empresa Exemplo Telecom S/A'
+    boleto.cedente_documento = "00.000.000/0001-91"
     boleto.cedente_endereco = (
-        "Rua Juca Miranda, 349 - Jardim Sao Luiz - "
-        "Montes Claros/MG - CEP: 39401-507"
+        "Rua Exemplo, 123 - Centro - "
+        "Cidade Teste/MG - CEP: 12345-678"
     )
 
     # Dados bancários
@@ -69,9 +69,9 @@ def gerar_boleto_vox():
 
     # Dados do sacado (pagador)
     boleto.sacado = [
-        "MAXWELL DA SILVA OLIVEIRA - CPF: 850.761.716-68",
-        "RUA PRESIDENTE KENNEDY, 126 - PAPAVENTO",
-        "Sete Lagoas - MG - CEP: 35700-483"
+        "João da Silva Teste - CPF: 111.444.777-35",
+        "RUA EXEMPLO, 123 - CENTRO",
+        "Cidade Teste - MG - CEP: 12345-678"
     ]
 
     return boleto

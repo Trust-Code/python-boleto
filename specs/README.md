@@ -55,7 +55,7 @@ boleto = BoletoItau()
 
 # Dados do cedente (empresa)
 boleto.cedente = 'Empresa ACME LTDA'
-boleto.cedente_documento = '102.323.777-01'
+boleto.cedente_documento = '000.000.001-91'
 boleto.cedente_endereco = 'Rua Acme, 123 - Centro - São Paulo/SP - CEP: 12345-678'
 boleto.agencia_cedente = '0293'
 boleto.conta_cedente = '01328'

@@ -10,7 +10,7 @@ d.carteira = '1'
 d.posto = '08'
 
 d.cedente = 'Empresa ACME LTDA'
-d.cedente_documento = "102.323.777-01"
+d.cedente_documento = "000.000.001-91"
 d.cedente_endereco = ("Rua Acme, 123 - " +
                       "Centro - Sao Paulo/SP - " +
                       "CEP: 12345-678")
