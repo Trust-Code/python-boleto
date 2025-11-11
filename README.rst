@@ -158,17 +158,122 @@ Use sempre ``pip install`` ao invés de executar setup.py diretamente.
 Ambiente de Desenvolvimento
 ============================
 
-Durante o desenvolvimento, você pode precisar reinstalar o pacote após fazer alterações no código.
+Esta seção cobre o gerenciamento completo do ambiente de desenvolvimento, incluindo instalação, desinstalação, reinstalação e limpeza de objetos antigos.
 
-Reinstalação Forçada (Desenvolvimento)
----------------------------------------
+.. _pyboleto-dev-installation:
+
+Instalação em Modo Desenvolvimento
+-----------------------------------
+
+A instalação em modo desenvolvimento (editable mode) permite que você faça alterações no código e teste imediatamente sem precisar reinstalar o pacote a cada modificação.
 
 **Dentro do ambiente virtual (Recomendado):**
 
 ::
 
+    # 1. Clonar o repositório
+    $ git clone https://github.com/Trust-Code/python-boleto.git
+    $ cd python-boleto
+
+    # 2. Criar ambiente virtual
+    $ python3 -m venv venv
+
+    # 3. Ativar ambiente virtual
+    $ source venv/bin/activate
+
+    # 4. Instalar em modo desenvolvimento
+    (venv) $ pip install -e .
+
+    # 5. Verificar instalação
+    (venv) $ pip list | grep boleto
+
+**O que é modo desenvolvimento (-e)?**
+
+- A flag ``-e`` (editable) cria um link simbólico para o código fonte
+- Alterações no código são refletidas imediatamente, sem reinstalação
+- Ideal para desenvolvimento e testes
+
+**Fora do ambiente virtual (Não Recomendado):**
+
+::
+
+    $ pip3 install --user -e . --break-system-packages
+
+**⚠️ Aviso:** Usar ``--break-system-packages`` pode causar conflitos com pacotes do sistema.
+
+.. _pyboleto-dev-uninstallation:
+
+Desinstalação
+-------------
+
+Para remover o pacote python-boleto do seu ambiente.
+
+**Dentro do ambiente virtual:**
+
+::
+
+    $ source venv/bin/activate
+    (venv) $ pip uninstall python3-boleto -y
+
+**Fora do ambiente virtual:**
+
+::
+
+    $ pip3 uninstall python3-boleto -y
+
+**Verificar se foi removido:**
+
+::
+
+    $ pip list | grep boleto
+    # Não deve retornar nenhum resultado
+
+**Desinstalar também as dependências (opcional):**
+
+Se você quiser remover também as dependências que foram instaladas junto com o python-boleto:
+
+::
+
+    # Dentro do venv
+    $ source venv/bin/activate
+    (venv) $ pip uninstall python3-boleto -y
+    (venv) $ pip freeze | xargs pip uninstall -y
+
+    # Ou simplesmente remova todo o ambiente virtual
+    $ deactivate
+    $ rm -rf venv/
+
+.. _pyboleto-dev-reinstallation:
+
+Reinstalação
+------------
+
+Durante o desenvolvimento, você pode precisar reinstalar o pacote após fazer alterações estruturais no código (como mudanças em ``setup.py`` ou na estrutura de pacotes).
+
+**Reinstalação Normal:**
+
+::
+
+    $ source venv/bin/activate
+    (venv) $ pip install -e . --upgrade
+
+**Reinstalação Forçada:**
+
+Use ``--force-reinstall`` quando houver problemas de cache ou dependências corrompidas:
+
+::
+
     $ source venv/bin/activate
     (venv) $ pip install -e . --force-reinstall
+
+**Reinstalação sem dependências:**
+
+Se você quer reinstalar apenas o python-boleto sem tocar nas dependências:
+
+::
+
+    $ source venv/bin/activate
+    (venv) $ pip install -e . --upgrade --no-deps
 
 **Fora do ambiente virtual (Ubuntu 24.04+/Debian 12+):**
 
@@ -182,7 +287,114 @@ Se você não está usando venv e precisa forçar a reinstalação:
 
 - A flag ``--break-system-packages`` sobrepõe a proteção do sistema e deve ser usada com cautela
 - Use sempre venv quando possível para evitar conflitos com pacotes do sistema
-- A flag ``--force-reinstall`` remove e reinstala o pacote e suas dependências
+- A flag ``--force-reinstall`` remove e reinstala o pacote e todas as suas dependências
+
+.. _pyboleto-dev-cleaning:
+
+Limpeza e Exclusão de Objetos Antigos
+--------------------------------------
+
+Durante o desenvolvimento, diversos arquivos temporários e de cache são criados. É importante limpá-los periodicamente para evitar problemas.
+
+**Limpeza Básica - Arquivos Python compilados:**
+
+::
+
+    # Remover arquivos .pyc e __pycache__
+    $ find . -type f -name '*.pyc' -delete
+    $ find . -type d -name '__pycache__' -exec rm -rf {} +
+
+**Limpeza Completa - Todos os artefatos de build:**
+
+::
+
+    # Remover diretórios de build e distribuição
+    $ rm -rf build/
+    $ rm -rf dist/
+    $ rm -rf *.egg-info/
+    $ rm -rf .eggs/
+
+    # Remover cache do pytest
+    $ rm -rf .pytest_cache/
+
+    # Remover arquivos de cobertura
+    $ rm -rf htmlcov/
+    $ rm -f .coverage
+    $ rm -f coverage.xml
+
+    # Remover arquivos temporários
+    $ find . -type f -name '*.py[co]' -delete
+    $ find . -type d -name '__pycache__' -exec rm -rf {} +
+    $ find . -type d -name '*.egg-info' -exec rm -rf {} +
+
+**Script de Limpeza Automatizada:**
+
+Crie um arquivo ``clean.sh`` na raiz do projeto para facilitar a limpeza:
+
+::
+
+    #!/bin/bash
+    # Script de limpeza do ambiente de desenvolvimento
+
+    echo "🧹 Limpando arquivos de build..."
+    rm -rf build/ dist/ *.egg-info/ .eggs/
+
+    echo "🧹 Limpando cache Python..."
+    find . -type f -name '*.pyc' -delete
+    find . -type d -name '__pycache__' -exec rm -rf {} + 2>/dev/null
+
+    echo "🧹 Limpando cache de testes..."
+    rm -rf .pytest_cache/ htmlcov/ .coverage coverage.xml
+
+    echo "🧹 Limpando arquivos temporários..."
+    find . -type f -name '*~' -delete
+    find . -type f -name '*.bak' -delete
+
+    echo "✅ Limpeza concluída!"
+
+**Para usar o script:**
+
+::
+
+    $ chmod +x clean.sh
+    $ ./clean.sh
+
+**Limpeza do ambiente virtual (quando necessário):**
+
+Se o ambiente virtual estiver corrompido ou com problemas, é melhor recriá-lo:
+
+::
+
+    # Desativar e remover venv antigo
+    $ deactivate
+    $ rm -rf venv/
+
+    # Criar novo venv
+    $ python3 -m venv venv
+    $ source venv/bin/activate
+
+    # Reinstalar pacote
+    (venv) $ pip install -e .
+
+**Limpeza do cache do pip:**
+
+O pip mantém um cache de pacotes baixados que pode crescer com o tempo:
+
+::
+
+    # Ver tamanho do cache
+    $ du -sh ~/.cache/pip
+
+    # Limpar cache do pip
+    $ pip cache purge
+
+**Quando fazer limpeza?**
+
+- **Antes de commits importantes:** Para garantir que não há arquivos desnecessários
+- **Após mudanças estruturais:** Quando você altera ``setup.py`` ou estrutura de pacotes
+- **Problemas de importação:** Quando módulos não são encontrados ou comportam-se estranhamente
+- **Antes de gerar distribuição:** Para garantir um build limpo
+- **Espaço em disco baixo:** Para liberar espaço ocupado por caches
 
 .. _pyboleto-unittests:
 
