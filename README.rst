@@ -711,19 +711,61 @@ Iniciar a API Flask
 Endpoints Disponíveis
 ---------------------
 
-+----------+-------------------------+----------------------------------------------+
-| Método   | Endpoint                | Descrição                                    |
-+==========+=========================+==============================================+
-| GET      | ``/api/health``         | Status da API                                |
-+----------+-------------------------+----------------------------------------------+
-| GET      | ``/api/bancos``         | Lista bancos disponíveis                     |
-+----------+-------------------------+----------------------------------------------+
-| POST     | ``/api/boleto/gerar``   | Gera boleto (JSON/PDF/HTML)                  |
-+----------+-------------------------+----------------------------------------------+
-| POST     | ``/api/boleto/pdf``     | Download direto do PDF                       |
-+----------+-------------------------+----------------------------------------------+
-| POST     | ``/api/boleto/html``    | Retorna HTML do boleto                       |
-+----------+-------------------------+----------------------------------------------+
++----------+----------------------------------+----------------------------------------------+
+| Método   | Endpoint                         | Descrição                                    |
++==========+==================================+==============================================+
+| GET      | ``/api/health``                  | Status da API                                |
++----------+----------------------------------+----------------------------------------------+
+| GET      | ``/api/bancos``                  | Lista bancos disponíveis                     |
++----------+----------------------------------+----------------------------------------------+
+| POST     | ``/api/boleto/gerar``            | Gera boleto (JSON/PDF/HTML)                  |
++----------+----------------------------------+----------------------------------------------+
+| POST     | ``/api/boleto/pdf``              | Download direto do PDF                       |
++----------+----------------------------------+----------------------------------------------+
+| POST     | ``/api/boleto/html``             | Retorna HTML do boleto                       |
++----------+----------------------------------+----------------------------------------------+
+| POST     | ``/api/boleto/gerar-multiplos``  | Gera múltiplos boletos (carnê duplo/normal)  |
++----------+----------------------------------+----------------------------------------------+
+
+**Novo Endpoint: Geração de Múltiplos Boletos**
+
+O endpoint ``/api/boleto/gerar-multiplos`` permite gerar vários boletos em uma única requisição,
+usando dois formatos diferentes:
+
+- **carne_duplo**: Usa ``drawBoletoCarneDuplo`` (2 boletos por página)
+- **normal**: Usa ``drawBoleto`` (1 boleto por página)
+
+**Exemplo de requisição:**
+
+::
+
+    {
+      "tipo_formato": "carne_duplo",    // ou "normal"
+      "formato_saida": "pdf",            // "json", "pdf" ou "ambos"
+      "boletos": [
+        { /* dados do boleto 1 */ },
+        { /* dados do boleto 2 */ },
+        ...
+      ]
+    }
+
+**Resposta:**
+
+::
+
+    {
+      "sucesso": true,
+      "total_boletos": 10,
+      "tipo_formato": "carne_duplo",
+      "boletos": [
+        {
+          "linha_digitavel": "...",
+          "codigo_barras": "..."
+        },
+        ...
+      ],
+      "pdf_base64": "..."  // se formato_saida for "pdf" ou "ambos"
+    }
 
 Testes com Postman
 ------------------
@@ -735,7 +777,7 @@ Testes com Postman
 1. Abra o Postman
 2. Clique em **Import**
 3. Selecione o arquivo ``postman_sicoob_examples.json``
-4. A collection "API Boletos Sicoob" aparecerá na sidebar com 12 exemplos prontos
+4. A collection "API Boletos Sicoob" aparecerá na sidebar com 14 exemplos prontos
 
 **Exemplos incluídos:**
 
@@ -747,12 +789,14 @@ Testes com Postman
 - Download direto de PDF/HTML
 - Boleto com desconto e multa
 - Boleto completo (todos os campos)
+- **Carnê duplo com 10 prestações (drawBoletoCarneDuplo)**
+- **Formato normal com múltiplos boletos (drawBoleto)**
 - E mais...
 
 Exemplos JSON Prontos
 ----------------------
 
-A pasta ``exemplos_json/`` contém 8 arquivos JSON prontos para uso:
+A pasta ``exemplos_json/`` contém 11 arquivos JSON prontos para uso:
 
 ::
 
@@ -765,6 +809,9 @@ A pasta ``exemplos_json/`` contém 8 arquivos JSON prontos para uso:
     ├── 06_academia_desconto_multa.json  # Com desconto/multa
     ├── 07_condominio.json               # Taxa de condomínio
     ├── 08_completo_todos_campos.json    # Todos os campos
+    ├── 09_carne_10_parcelas.json        # Carnê 10 prestações (array)
+    ├── 10_carne_duplo_multiplos.json    # Carnê duplo (drawBoletoCarneDuplo)
+    ├── 11_formato_normal_multiplos.json # Formato normal (drawBoleto)
     └── README.md                        # Documentação
 
 **Uso com cURL:**

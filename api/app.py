@@ -344,6 +344,105 @@ def gerar_html():
         }), 500
 
 
+@app.route('/api/boleto/gerar-multiplos', methods=['POST'])
+def gerar_boletos_multiplos():
+    """
+    Gera múltiplos boletos em uma única requisição
+    Suporta formato carnê duplo (drawBoletoCarneDuplo) ou normal (drawBoleto)
+
+    Body:
+    {
+        "tipo_formato": "carne_duplo" ou "normal",
+        "formato_saida": "json" ou "pdf" ou "ambos",
+        "boletos": [
+            { dados do boleto 1 },
+            { dados do boleto 2 },
+            ...
+        ]
+    }
+    """
+    try:
+        dados = request.get_json()
+
+        if not dados:
+            return jsonify({
+                'erro': 'Dados não fornecidos'
+            }), 400
+
+        boletos_data = dados.get('boletos', [])
+
+        if not boletos_data:
+            return jsonify({
+                'erro': 'Lista de boletos não fornecida ou vazia'
+            }), 400
+
+        tipo_formato = dados.get('tipo_formato', 'normal')  # 'carne_duplo' ou 'normal'
+        formato_saida = dados.get('formato_saida', 'json')  # 'json', 'pdf', 'ambos'
+
+        # Valida tipo de formato
+        if tipo_formato not in ['carne_duplo', 'normal']:
+            return jsonify({
+                'erro': "tipo_formato deve ser 'carne_duplo' ou 'normal'"
+            }), 400
+
+        # Valida formato carnê duplo (deve ter número par de boletos)
+        if tipo_formato == 'carne_duplo' and len(boletos_data) % 2 != 0:
+            return jsonify({
+                'erro': f'Para formato carnê duplo, o número de boletos deve ser par. Recebido: {len(boletos_data)}'
+            }), 400
+
+        # Cria os objetos boleto
+        boletos = []
+        for boleto_data in boletos_data:
+            boleto = criar_boleto(boleto_data)
+            boletos.append(boleto)
+
+        # Prepara resposta com dados de todos os boletos
+        response = {
+            'sucesso': True,
+            'total_boletos': len(boletos),
+            'tipo_formato': tipo_formato,
+            'boletos': [boleto_to_dict(boleto) for boleto in boletos]
+        }
+
+        # Gera PDF se solicitado
+        if formato_saida in ['pdf', 'ambos']:
+            pdf_buffer = io.BytesIO()
+
+            # Para carnê duplo, precisa do segundo parâmetro True
+            formato_carne = (tipo_formato == 'carne_duplo')
+            boleto_pdf = BoletoPDF(pdf_buffer, formato_carne)
+
+            if tipo_formato == 'carne_duplo':
+                # Formato carnê: 2 boletos por página
+                for i in range(0, len(boletos), 2):
+                    boleto_pdf.drawBoletoCarneDuplo(
+                        boletos[i],
+                        boletos[i + 1]
+                    )
+                    boleto_pdf.nextPage()
+            else:
+                # Formato normal: 1 boleto por página
+                for boleto in boletos:
+                    boleto_pdf.drawBoleto(boleto)
+                    boleto_pdf.nextPage()
+
+            boleto_pdf.save()
+            pdf_buffer.seek(0)
+            response['pdf_base64'] = base64.b64encode(pdf_buffer.read()).decode('utf-8')
+
+        return jsonify(response)
+
+    except ValueError as e:
+        return jsonify({
+            'erro': str(e)
+        }), 400
+    except Exception as e:
+        return jsonify({
+            'erro': f'Erro ao gerar boletos: {str(e)}'
+        }), 500
+
+
 @app.errorhandler(404)
 def not_found(error):
     return jsonify({

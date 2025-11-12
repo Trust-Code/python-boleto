@@ -1,0 +1,478 @@
+{
+  "tipo_formato": "carne_duplo",
+  "formato_saida": "pdf",
+  "boletos": [
+    {
+      "codigo_banco": "756",
+      "cedente": "Loja de Móveis e Eletrodomésticos LTDA",
+      "cedente_documento": "11.222.333/0001-81",
+      "cedente_endereco": "Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "João da Silva Santos",
+        "Rua das Flores, 123 - Jardim Primavera",
+        "Cidade Exemplo - SP - CEP: 98765-432"
+      ],
+      "sacado_documento": "123.456.789-00",
+      "sacado_endereco": [
+        "Rua das Flores, 123",
+        "Jardim Primavera"
+      ],
+      "sacado_cidade": "Cidade Exemplo",
+      "sacado_uf": "SP",
+      "sacado_cep": "98765-432",
+      "numero_documento": "VENDA-2025-001-01",
+      "nosso_numero": "100001",
+      "valor_documento": 350.00,
+      "data_vencimento": "2025-12-15",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Parcela 01/10 - Compra de Sofá 3 Lugares",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento",
+        "Juros de mora de 1% ao mês"
+      ],
+      "demonstrativo": [
+        "CARNÊ DE PAGAMENTO - PARCELA 01/10",
+        "Venda: 2025-001",
+        "Produto: Sofá 3 Lugares Retrátil",
+        "Valor total: R$ 3.500,00",
+        "Entrada: R$ 0,00",
+        "10x de R$ 350,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Loja de Móveis e Eletrodomésticos LTDA",
+      "cedente_documento": "11.222.333/0001-81",
+      "cedente_endereco": "Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "João da Silva Santos",
+        "Rua das Flores, 123 - Jardim Primavera",
+        "Cidade Exemplo - SP - CEP: 98765-432"
+      ],
+      "sacado_documento": "123.456.789-00",
+      "sacado_endereco": [
+        "Rua das Flores, 123",
+        "Jardim Primavera"
+      ],
+      "sacado_cidade": "Cidade Exemplo",
+      "sacado_uf": "SP",
+      "sacado_cep": "98765-432",
+      "numero_documento": "VENDA-2025-001-02",
+      "nosso_numero": "100002",
+      "valor_documento": 350.00,
+      "data_vencimento": "2026-01-15",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Parcela 02/10 - Compra de Sofá 3 Lugares",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento",
+        "Juros de mora de 1% ao mês"
+      ],
+      "demonstrativo": [
+        "CARNÊ DE PAGAMENTO - PARCELA 02/10",
+        "Venda: 2025-001",
+        "Produto: Sofá 3 Lugares Retrátil",
+        "Valor total: R$ 3.500,00",
+        "Entrada: R$ 0,00",
+        "10x de R$ 350,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Loja de Móveis e Eletrodomésticos LTDA",
+      "cedente_documento": "11.222.333/0001-81",
+      "cedente_endereco": "Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "João da Silva Santos",
+        "Rua das Flores, 123 - Jardim Primavera",
+        "Cidade Exemplo - SP - CEP: 98765-432"
+      ],
+      "sacado_documento": "123.456.789-00",
+      "sacado_endereco": [
+        "Rua das Flores, 123",
+        "Jardim Primavera"
+      ],
+      "sacado_cidade": "Cidade Exemplo",
+      "sacado_uf": "SP",
+      "sacado_cep": "98765-432",
+      "numero_documento": "VENDA-2025-001-03",
+      "nosso_numero": "100003",
+      "valor_documento": 350.00,
+      "data_vencimento": "2026-02-15",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Parcela 03/10 - Compra de Sofá 3 Lugares",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento",
+        "Juros de mora de 1% ao mês"
+      ],
+      "demonstrativo": [
+        "CARNÊ DE PAGAMENTO - PARCELA 03/10",
+        "Venda: 2025-001",
+        "Produto: Sofá 3 Lugares Retrátil",
+        "Valor total: R$ 3.500,00",
+        "Entrada: R$ 0,00",
+        "10x de R$ 350,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Loja de Móveis e Eletrodomésticos LTDA",
+      "cedente_documento": "11.222.333/0001-81",
+      "cedente_endereco": "Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "João da Silva Santos",
+        "Rua das Flores, 123 - Jardim Primavera",
+        "Cidade Exemplo - SP - CEP: 98765-432"
+      ],
+      "sacado_documento": "123.456.789-00",
+      "sacado_endereco": [
+        "Rua das Flores, 123",
+        "Jardim Primavera"
+      ],
+      "sacado_cidade": "Cidade Exemplo",
+      "sacado_uf": "SP",
+      "sacado_cep": "98765-432",
+      "numero_documento": "VENDA-2025-001-04",
+      "nosso_numero": "100004",
+      "valor_documento": 350.00,
+      "data_vencimento": "2026-03-15",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Parcela 04/10 - Compra de Sofá 3 Lugares",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento",
+        "Juros de mora de 1% ao mês"
+      ],
+      "demonstrativo": [
+        "CARNÊ DE PAGAMENTO - PARCELA 04/10",
+        "Venda: 2025-001",
+        "Produto: Sofá 3 Lugares Retrátil",
+        "Valor total: R$ 3.500,00",
+        "Entrada: R$ 0,00",
+        "10x de R$ 350,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Loja de Móveis e Eletrodomésticos LTDA",
+      "cedente_documento": "11.222.333/0001-81",
+      "cedente_endereco": "Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "João da Silva Santos",
+        "Rua das Flores, 123 - Jardim Primavera",
+        "Cidade Exemplo - SP - CEP: 98765-432"
+      ],
+      "sacado_documento": "123.456.789-00",
+      "sacado_endereco": [
+        "Rua das Flores, 123",
+        "Jardim Primavera"
+      ],
+      "sacado_cidade": "Cidade Exemplo",
+      "sacado_uf": "SP",
+      "sacado_cep": "98765-432",
+      "numero_documento": "VENDA-2025-001-05",
+      "nosso_numero": "100005",
+      "valor_documento": 350.00,
+      "data_vencimento": "2026-04-15",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Parcela 05/10 - Compra de Sofá 3 Lugares",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento",
+        "Juros de mora de 1% ao mês"
+      ],
+      "demonstrativo": [
+        "CARNÊ DE PAGAMENTO - PARCELA 05/10",
+        "Venda: 2025-001",
+        "Produto: Sofá 3 Lugares Retrátil",
+        "Valor total: R$ 3.500,00",
+        "Entrada: R$ 0,00",
+        "10x de R$ 350,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Loja de Móveis e Eletrodomésticos LTDA",
+      "cedente_documento": "11.222.333/0001-81",
+      "cedente_endereco": "Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "João da Silva Santos",
+        "Rua das Flores, 123 - Jardim Primavera",
+        "Cidade Exemplo - SP - CEP: 98765-432"
+      ],
+      "sacado_documento": "123.456.789-00",
+      "sacado_endereco": [
+        "Rua das Flores, 123",
+        "Jardim Primavera"
+      ],
+      "sacado_cidade": "Cidade Exemplo",
+      "sacado_uf": "SP",
+      "sacado_cep": "98765-432",
+      "numero_documento": "VENDA-2025-001-06",
+      "nosso_numero": "100006",
+      "valor_documento": 350.00,
+      "data_vencimento": "2026-05-15",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Parcela 06/10 - Compra de Sofá 3 Lugares",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento",
+        "Juros de mora de 1% ao mês"
+      ],
+      "demonstrativo": [
+        "CARNÊ DE PAGAMENTO - PARCELA 06/10",
+        "Venda: 2025-001",
+        "Produto: Sofá 3 Lugares Retrátil",
+        "Valor total: R$ 3.500,00",
+        "Entrada: R$ 0,00",
+        "10x de R$ 350,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Loja de Móveis e Eletrodomésticos LTDA",
+      "cedente_documento": "11.222.333/0001-81",
+      "cedente_endereco": "Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "João da Silva Santos",
+        "Rua das Flores, 123 - Jardim Primavera",
+        "Cidade Exemplo - SP - CEP: 98765-432"
+      ],
+      "sacado_documento": "123.456.789-00",
+      "sacado_endereco": [
+        "Rua das Flores, 123",
+        "Jardim Primavera"
+      ],
+      "sacado_cidade": "Cidade Exemplo",
+      "sacado_uf": "SP",
+      "sacado_cep": "98765-432",
+      "numero_documento": "VENDA-2025-001-07",
+      "nosso_numero": "100007",
+      "valor_documento": 350.00,
+      "data_vencimento": "2026-06-15",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Parcela 07/10 - Compra de Sofá 3 Lugares",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento",
+        "Juros de mora de 1% ao mês"
+      ],
+      "demonstrativo": [
+        "CARNÊ DE PAGAMENTO - PARCELA 07/10",
+        "Venda: 2025-001",
+        "Produto: Sofá 3 Lugares Retrátil",
+        "Valor total: R$ 3.500,00",
+        "Entrada: R$ 0,00",
+        "10x de R$ 350,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Loja de Móveis e Eletrodomésticos LTDA",
+      "cedente_documento": "11.222.333/0001-81",
+      "cedente_endereco": "Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "João da Silva Santos",
+        "Rua das Flores, 123 - Jardim Primavera",
+        "Cidade Exemplo - SP - CEP: 98765-432"
+      ],
+      "sacado_documento": "123.456.789-00",
+      "sacado_endereco": [
+        "Rua das Flores, 123",
+        "Jardim Primavera"
+      ],
+      "sacado_cidade": "Cidade Exemplo",
+      "sacado_uf": "SP",
+      "sacado_cep": "98765-432",
+      "numero_documento": "VENDA-2025-001-08",
+      "nosso_numero": "100008",
+      "valor_documento": 350.00,
+      "data_vencimento": "2026-07-15",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Parcela 08/10 - Compra de Sofá 3 Lugares",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento",
+        "Juros de mora de 1% ao mês"
+      ],
+      "demonstrativo": [
+        "CARNÊ DE PAGAMENTO - PARCELA 08/10",
+        "Venda: 2025-001",
+        "Produto: Sofá 3 Lugares Retrátil",
+        "Valor total: R$ 3.500,00",
+        "Entrada: R$ 0,00",
+        "10x de R$ 350,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Loja de Móveis e Eletrodomésticos LTDA",
+      "cedente_documento": "11.222.333/0001-81",
+      "cedente_endereco": "Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "João da Silva Santos",
+        "Rua das Flores, 123 - Jardim Primavera",
+        "Cidade Exemplo - SP - CEP: 98765-432"
+      ],
+      "sacado_documento": "123.456.789-00",
+      "sacado_endereco": [
+        "Rua das Flores, 123",
+        "Jardim Primavera"
+      ],
+      "sacado_cidade": "Cidade Exemplo",
+      "sacado_uf": "SP",
+      "sacado_cep": "98765-432",
+      "numero_documento": "VENDA-2025-001-09",
+      "nosso_numero": "100009",
+      "valor_documento": 350.00,
+      "data_vencimento": "2026-08-15",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Parcela 09/10 - Compra de Sofá 3 Lugares",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento",
+        "Juros de mora de 1% ao mês"
+      ],
+      "demonstrativo": [
+        "CARNÊ DE PAGAMENTO - PARCELA 09/10",
+        "Venda: 2025-001",
+        "Produto: Sofá 3 Lugares Retrátil",
+        "Valor total: R$ 3.500,00",
+        "Entrada: R$ 0,00",
+        "10x de R$ 350,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Loja de Móveis e Eletrodomésticos LTDA",
+      "cedente_documento": "11.222.333/0001-81",
+      "cedente_endereco": "Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "João da Silva Santos",
+        "Rua das Flores, 123 - Jardim Primavera",
+        "Cidade Exemplo - SP - CEP: 98765-432"
+      ],
+      "sacado_documento": "123.456.789-00",
+      "sacado_endereco": [
+        "Rua das Flores, 123",
+        "Jardim Primavera"
+      ],
+      "sacado_cidade": "Cidade Exemplo",
+      "sacado_uf": "SP",
+      "sacado_cep": "98765-432",
+      "numero_documento": "VENDA-2025-001-10",
+      "nosso_numero": "100010",
+      "valor_documento": 350.00,
+      "data_vencimento": "2026-09-15",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Parcela 10/10 - Compra de Sofá 3 Lugares",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento",
+        "Juros de mora de 1% ao mês"
+      ],
+      "demonstrativo": [
+        "CARNÊ DE PAGAMENTO - PARCELA 10/10",
+        "Venda: 2025-001",
+        "Produto: Sofá 3 Lugares Retrátil",
+        "Valor total: R$ 3.500,00",
+        "Entrada: R$ 0,00",
+        "10x de R$ 350,00",
+        "",
+        "ÚLTIMA PARCELA - Obrigado pela preferência!"
+      ]
+    }
+  ]
+}

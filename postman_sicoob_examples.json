@@ -274,6 +274,54 @@
         },
         "description": "Use este template alterando 'nosso_numero' e 'numero_documento' para gerar múltiplos boletos. IMPORTANTE: Cada boleto deve ter nosso_numero único!"
       }
+    },
+    {
+      "name": "13. Sicoob - Carnê Duplo (10 Prestações) - drawBoletoCarneDuplo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipo_formato\": \"carne_duplo\",\n  \"formato_saida\": \"pdf\",\n  \"boletos\": [\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n      \"cedente_documento\": \"11.222.333/0001-81\",\n      \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": [\n        \"João da Silva Santos\",\n        \"Rua das Flores, 123 - Jardim Primavera\",\n        \"Cidade Exemplo - SP - CEP: 98765-432\"\n      ],\n      \"sacado_documento\": \"123.456.789-00\",\n      \"numero_documento\": \"VENDA-2025-001-01\",\n      \"nosso_numero\": \"100001\",\n      \"valor_documento\": 350.00,\n      \"data_vencimento\": \"2025-12-15\",\n      \"data_documento\": \"2025-11-12\",\n      \"data_processamento\": \"2025-11-12\",\n      \"instrucoes\": [\n        \"Parcela 01/10 - Compra de Sofá 3 Lugares\",\n        \"Não receber após o vencimento\",\n        \"Multa de 2% após vencimento\"\n      ],\n      \"demonstrativo\": [\n        \"CARNÊ DE PAGAMENTO - PARCELA 01/10\",\n        \"Venda: 2025-001\",\n        \"Produto: Sofá 3 Lugares Retrátil\",\n        \"10x de R$ 350,00\"\n      ]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n      \"cedente_documento\": \"11.222.333/0001-81\",\n      \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": [\n        \"João da Silva Santos\",\n        \"Rua das Flores, 123 - Jardim Primavera\",\n        \"Cidade Exemplo - SP - CEP: 98765-432\"\n      ],\n      \"sacado_documento\": \"123.456.789-00\",\n      \"numero_documento\": \"VENDA-2025-001-02\",\n      \"nosso_numero\": \"100002\",\n      \"valor_documento\": 350.00,\n      \"data_vencimento\": \"2026-01-15\",\n      \"data_documento\": \"2025-11-12\",\n      \"data_processamento\": \"2025-11-12\",\n      \"instrucoes\": [\n        \"Parcela 02/10 - Compra de Sofá 3 Lugares\",\n        \"Não receber após o vencimento\",\n        \"Multa de 2% após vencimento\"\n      ],\n      \"demonstrativo\": [\n        \"CARNÊ DE PAGAMENTO - PARCELA 02/10\",\n        \"Venda: 2025-001\",\n        \"Produto: Sofá 3 Lugares Retrátil\",\n        \"10x de R$ 350,00\"\n      ]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n      \"cedente_documento\": \"11.222.333/0001-81\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": \"João da Silva Santos\",\n      \"sacado_documento\": \"123.456.789-00\",\n      \"numero_documento\": \"VENDA-2025-001-03\",\n      \"nosso_numero\": \"100003\",\n      \"valor_documento\": 350.00,\n      \"data_vencimento\": \"2026-02-15\",\n      \"instrucoes\": [\"Parcela 03/10\"]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": \"João da Silva Santos\",\n      \"numero_documento\": \"VENDA-2025-001-04\",\n      \"nosso_numero\": \"100004\",\n      \"valor_documento\": 350.00,\n      \"data_vencimento\": \"2026-03-15\",\n      \"instrucoes\": [\"Parcela 04/10\"]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": \"João da Silva Santos\",\n      \"numero_documento\": \"VENDA-2025-001-05\",\n      \"nosso_numero\": \"100005\",\n      \"valor_documento\": 350.00,\n      \"data_vencimento\": \"2026-04-15\",\n      \"instrucoes\": [\"Parcela 05/10\"]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": \"João da Silva Santos\",\n      \"numero_documento\": \"VENDA-2025-001-06\",\n      \"nosso_numero\": \"100006\",\n      \"valor_documento\": 350.00,\n      \"data_vencimento\": \"2026-05-15\",\n      \"instrucoes\": [\"Parcela 06/10\"]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": \"João da Silva Santos\",\n      \"numero_documento\": \"VENDA-2025-001-07\",\n      \"nosso_numero\": \"100007\",\n      \"valor_documento\": 350.00,\n      \"data_vencimento\": \"2026-06-15\",\n      \"instrucoes\": [\"Parcela 07/10\"]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": \"João da Silva Santos\",\n      \"numero_documento\": \"VENDA-2025-001-08\",\n      \"nosso_numero\": \"100008\",\n      \"valor_documento\": 350.00,\n      \"data_vencimento\": \"2026-07-15\",\n      \"instrucoes\": [\"Parcela 08/10\"]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": \"João da Silva Santos\",\n      \"numero_documento\": \"VENDA-2025-001-09\",\n      \"nosso_numero\": \"100009\",\n      \"valor_documento\": 350.00,\n      \"data_vencimento\": \"2026-08-15\",\n      \"instrucoes\": [\"Parcela 09/10\"]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": \"João da Silva Santos\",\n      \"numero_documento\": \"VENDA-2025-001-10\",\n      \"nosso_numero\": \"100010\",\n      \"valor_documento\": 350.00,\n      \"data_vencimento\": \"2026-09-15\",\n      \"instrucoes\": [\"Parcela 10/10 - ÚLTIMA PARCELA\"]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar-multiplos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar-multiplos"]
+        },
+        "description": "Gera carnê com 10 prestações usando drawBoletoCarneDuplo (2 boletos por página). Retorna JSON com dados de todos os boletos + PDF em Base64. Segue a lógica do pdf_pyboleto_sample.py."
+      }
+    },
+    {
+      "name": "14. Sicoob - Formato Normal (Múltiplos) - drawBoleto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipo_formato\": \"normal\",\n  \"formato_saida\": \"pdf\",\n  \"boletos\": [\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Academia FitLife LTDA\",\n      \"cedente_documento\": \"22.333.444/0001-55\",\n      \"cedente_endereco\": \"Av. Saúde, 789 - Centro - Cidade Fitness/SP\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": [\n        \"Maria Paula Oliveira\",\n        \"Rua das Academias, 456 - Vila Esportiva\",\n        \"Cidade Fitness - SP - CEP: 33333-444\"\n      ],\n      \"sacado_documento\": \"987.654.321-00\",\n      \"numero_documento\": \"MENSALIDADE-JAN-2025\",\n      \"nosso_numero\": \"200001\",\n      \"valor_documento\": 150.00,\n      \"data_vencimento\": \"2025-12-05\",\n      \"data_documento\": \"2025-11-12\",\n      \"data_processamento\": \"2025-11-12\",\n      \"instrucoes\": [\n        \"Mensalidade Janeiro/2025\",\n        \"Plano: Premium\"\n      ],\n      \"demonstrativo\": [\n        \"MENSALIDADE ACADEMIA - JANEIRO/2025\",\n        \"Plano: Premium\",\n        \"Valor: R$ 150,00\"\n      ]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Academia FitLife LTDA\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": \"Maria Paula Oliveira\",\n      \"sacado_documento\": \"987.654.321-00\",\n      \"numero_documento\": \"MENSALIDADE-FEV-2026\",\n      \"nosso_numero\": \"200002\",\n      \"valor_documento\": 150.00,\n      \"data_vencimento\": \"2026-01-05\",\n      \"instrucoes\": [\"Mensalidade Fevereiro/2026\"]\n    },\n    {\n      \"codigo_banco\": \"756\",\n      \"cedente\": \"Academia FitLife LTDA\",\n      \"agencia_cedente\": \"3175\",\n      \"conta_cedente\": \"1063679\",\n      \"codigo_beneficiario\": \"559610\",\n      \"carteira\": \"1\",\n      \"sacado\": \"Maria Paula Oliveira\",\n      \"numero_documento\": \"MENSALIDADE-MAR-2026\",\n      \"nosso_numero\": \"200003\",\n      \"valor_documento\": 150.00,\n      \"data_vencimento\": \"2026-02-05\",\n      \"instrucoes\": [\"Mensalidade Março/2026\"]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar-multiplos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar-multiplos"]
+        },
+        "description": "Gera múltiplos boletos usando drawBoleto (1 boleto por página). Retorna JSON com dados de todos os boletos + PDF em Base64."
+      }
     }
   ],
   "variable": [
