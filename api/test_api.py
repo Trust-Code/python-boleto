@@ -253,6 +253,60 @@ def test_geracao_html():
         return False
 
 
+def test_criar_boleto_sicoob():
+    """Testa criação de boleto Sicoob baseado em dados reais"""
+    try:
+        from pyboleto.bank.sicoob import BoletoSicoob
+
+        boleto = BoletoSicoob(use_dv=False)  # Padrão clássico
+        boleto.cedente = "Escola Exemplo de Educacao Infantil LTDA"
+        boleto.cedente_documento = "11.222.333/0001-81"
+        boleto.agencia_cedente = "3175"
+        boleto.conta_cedente = "1063679"
+        boleto.codigo_beneficiario = "559610"
+        boleto.carteira = "1"
+
+        boleto.sacado = [
+            "Empresa Teste LTDA - CNPJ: 11.444.777/0001-61",
+            "RUA EXEMPLO, 456 - CENTRO",
+            "Cidade Teste - MG - CEP: 12345-678"
+        ]
+
+        boleto.numero_documento = "2126"
+        boleto.nosso_numero = "139"
+        boleto.valor_documento = 1389.50
+        boleto.data_vencimento = date(2025, 11, 5)
+        boleto.data_documento = date(2025, 10, 21)
+        boleto.data_processamento = date(2025, 10, 21)
+
+        # Verifica se os dados foram setados corretamente
+        assert boleto.cedente == "Escola Exemplo de Educacao Infantil LTDA"
+        assert str(boleto.valor_documento) == "1389.50"
+        assert boleto.numero_documento == "2126"
+        assert boleto.agencia_cedente == "3175"
+        assert boleto.codigo_beneficiario == "0559610"  # Preenchido com zeros
+
+        # Verifica se consegue gerar linha digitável e código de barras
+        assert hasattr(boleto, 'linha_digitavel')
+        assert hasattr(boleto, 'barcode')
+
+        # Verifica linha digitável esperada (baseado no boleto real)
+        assert boleto.linha_digitavel == '75691.31753 01055.961005 00013.980016 1 12560000138950'
+
+        print("✓ Boleto Sicoob criado com sucesso")
+        print(f"  Cedente: {boleto.cedente}")
+        print(f"  Valor: R$ {boleto.valor_documento}")
+        print(f"  Linha digitável: {boleto.linha_digitavel}")
+        print(f"  Nosso número: {boleto.nosso_numero_formatado}")
+
+        return True
+    except Exception as e:
+        print(f"✗ Erro ao criar boleto Sicoob: {e}")
+        import traceback
+        traceback.print_exc()
+        return False
+
+
 if __name__ == "__main__":
     print("=" * 60)
     print("TESTES DA API DE BOLETOS")
@@ -264,6 +318,7 @@ if __name__ == "__main__":
         ("Boleto Bradesco", test_criar_boleto_bradesco),
         ("Boleto Banco do Brasil", test_criar_boleto_bb),
         ("Boleto Itaú", test_criar_boleto_itau),
+        ("Boleto Sicoob", test_criar_boleto_sicoob),
         ("Parse de datas", test_parse_date),
         ("Bancos disponíveis", test_bancos_disponiveis),
         ("Geração de PDF", test_geracao_pdf),
