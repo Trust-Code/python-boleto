@@ -1,0 +1,286 @@
+{
+  "info": {
+    "name": "API Boletos Sicoob - Exemplos Completos",
+    "description": "Collection completa com exemplos de requisições para gerar boletos do Sicoob em diversos formatos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "health"]
+        },
+        "description": "Verifica se a API está funcionando"
+      }
+    },
+    {
+      "name": "2. Listar Bancos Disponíveis",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/bancos",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "bancos"]
+        },
+        "description": "Lista todos os bancos suportados pela API"
+      }
+    },
+    {
+      "name": "3. Sicoob - Gerar Boleto JSON (Escola Skippers)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n  \n  \"cedente\": \"Escola Exemplo de Educacao Infantil LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Rua das Escolas, 100 - Centro - Cidade Teste/MG - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n  \n  \"sacado\": [\n    \"Empresa Teste LTDA - CNPJ: 11.444.777/0001-61\",\n    \"RUA EXEMPLO, 456 - CENTRO\",\n    \"Cidade Teste - MG - CEP: 12345-678\"\n  ],\n  \"sacado_documento\": \"11.444.777/0001-61\",\n  \"sacado_endereco\": [\n    \"RUA EXEMPLO, 456\",\n    \"Cidade Teste - MG\"\n  ],\n  \"sacado_cidade\": \"Cidade Teste\",\n  \"sacado_uf\": \"MG\",\n  \"sacado_cep\": \"12345-678\",\n  \n  \"numero_documento\": \"2126\",\n  \"nosso_numero\": \"139\",\n  \"valor_documento\": 1389.50,\n  \"data_vencimento\": \"2025-11-05\",\n  \"data_documento\": \"2025-10-21\",\n  \"data_processamento\": \"2025-10-21\",\n  \n  \"instrucoes\": [\n    \"Mensalidade - 2 Periodo B - 11a\",\n    \"Aluno Teste\",\n    \"DESCONTO DE R$ 69,48 ATE 05/11/2025\",\n    \"APOS VENCIMENTO MULTA DE R$ 27,79\",\n    \"APOS VENCIMENTO JUROS DE R$ 0,48 AO DIA\"\n  ],\n  \n  \"demonstrativo\": [\n    \"Mensalidade - 2 Periodo B - 11a\",\n    \"Aluno Teste\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Gera boleto Sicoob retornando apenas dados em JSON (linha digitável, código de barras, etc.)"
+      }
+    },
+    {
+      "name": "4. Sicoob - Gerar Boleto com PDF (Base64)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"pdf\",\n  \n  \"cedente\": \"Escola Exemplo de Educacao Infantil LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Rua das Escolas, 100 - Centro - Cidade Teste/MG - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n  \n  \"sacado\": [\n    \"Empresa Teste LTDA - CNPJ: 11.444.777/0001-61\",\n    \"RUA EXEMPLO, 456 - CENTRO\",\n    \"Cidade Teste - MG - CEP: 12345-678\"\n  ],\n  \"sacado_documento\": \"11.444.777/0001-61\",\n  \n  \"numero_documento\": \"2126\",\n  \"nosso_numero\": \"139\",\n  \"valor_documento\": 1389.50,\n  \"data_vencimento\": \"2025-11-05\",\n  \"data_documento\": \"2025-10-21\",\n  \"data_processamento\": \"2025-10-21\",\n  \n  \"instrucoes\": [\n    \"Mensalidade - 2 Periodo B - 11a\",\n    \"Aluno Teste\",\n    \"DESCONTO DE R$ 69,48 ATE 05/11/2025\",\n    \"APOS VENCIMENTO MULTA DE R$ 27,79\",\n    \"APOS VENCIMENTO JUROS DE R$ 0,48 AO DIA\"\n  ],\n  \n  \"demonstrativo\": [\n    \"Mensalidade - 2 Periodo B - 11a\",\n    \"Aluno Teste\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Gera boleto Sicoob retornando JSON + PDF codificado em Base64. Decodifique o campo 'pdf_base64' para obter o arquivo PDF."
+      }
+    },
+    {
+      "name": "5. Sicoob - Gerar Boleto com HTML",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"html\",\n  \n  \"cedente\": \"Escola Exemplo de Educacao Infantil LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Rua das Escolas, 100 - Centro - Cidade Teste/MG - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n  \n  \"sacado\": [\n    \"Empresa Teste LTDA - CNPJ: 11.444.777/0001-61\",\n    \"RUA EXEMPLO, 456 - CENTRO\",\n    \"Cidade Teste - MG - CEP: 12345-678\"\n  ],\n  \n  \"numero_documento\": \"2126\",\n  \"nosso_numero\": \"139\",\n  \"valor_documento\": 1389.50,\n  \"data_vencimento\": \"2025-11-05\",\n  \n  \"instrucoes\": [\n    \"Mensalidade - 2 Periodo B - 11a\",\n    \"Aluno Teste\",\n    \"DESCONTO DE R$ 69,48 ATE 05/11/2025\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Gera boleto Sicoob retornando JSON + HTML. O HTML pode ser salvo e aberto no navegador."
+      }
+    },
+    {
+      "name": "6. Sicoob - Gerar Boleto com PDF e HTML (Ambos)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"ambos\",\n  \n  \"cedente\": \"Escola Exemplo de Educacao Infantil LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Rua das Escolas, 100 - Centro - Cidade Teste/MG - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n  \n  \"sacado\": \"Cliente Teste LTDA\",\n  \"sacado_documento\": \"11.444.777/0001-61\",\n  \n  \"numero_documento\": \"2126\",\n  \"nosso_numero\": \"139\",\n  \"valor_documento\": 1389.50,\n  \"data_vencimento\": \"2025-11-05\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Gera boleto retornando JSON + PDF (base64) + HTML juntos na mesma resposta"
+      }
+    },
+    {
+      "name": "7. Sicoob - Download Direto PDF (Empresa Telecom VOX)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \n  \"cedente\": \"Empresa Exemplo Telecom S/A\",\n  \"cedente_documento\": \"00.000.000/0001-91\",\n  \"cedente_endereco\": \"Rua Exemplo, 123 - Centro - Cidade Teste/MG - CEP: 12345-678\",\n  \"agencia_cedente\": \"4092\",\n  \"conta_cedente\": \"0\",\n  \n  \"codigo_beneficiario\": \"834467\",\n  \"carteira\": \"1\",\n  \n  \"sacado\": [\n    \"João da Silva Teste - CPF: 111.444.777-35\",\n    \"RUA EXEMPLO, 123 - CENTRO\",\n    \"Cidade Teste - MG - CEP: 12345-678\"\n  ],\n  \"sacado_documento\": \"111.444.777-35\",\n  \n  \"numero_documento\": \"1/FAT250428093704103\",\n  \"nosso_numero\": \"374875\",\n  \"valor_documento\": 51.23,\n  \"data_vencimento\": \"2025-05-10\",\n  \"data_documento\": \"2025-04-28\",\n  \"data_processamento\": \"2025-05-07\",\n  \n  \"instrucoes\": [\n    \"Apos o vencimento cobrar 0,033 mora/dia e 2% Multa.\",\n    \"Abril/2025\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/pdf",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "pdf"]
+        },
+        "description": "Retorna arquivo PDF diretamente para download (sem JSON). Use 'Send and Download' no Postman."
+      }
+    },
+    {
+      "name": "8. Sicoob - Download Direto HTML",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \n  \"cedente\": \"Empresa Exemplo Telecom S/A\",\n  \"cedente_documento\": \"00.000.000/0001-91\",\n  \"agencia_cedente\": \"4092\",\n  \"conta_cedente\": \"0\",\n  \n  \"codigo_beneficiario\": \"834467\",\n  \"carteira\": \"1\",\n  \n  \"sacado\": \"João da Silva Teste - CPF: 111.444.777-35\",\n  \n  \"numero_documento\": \"1/FAT250428093704103\",\n  \"nosso_numero\": \"374875\",\n  \"valor_documento\": 51.23,\n  \"data_vencimento\": \"2025-05-10\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/html",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "html"]
+        },
+        "description": "Retorna HTML diretamente (sem JSON). Pode visualizar no Postman ou salvar como arquivo .html"
+      }
+    },
+    {
+      "name": "9. Sicoob - Boleto Simples (Mínimo Obrigatório)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n  \n  \"cedente\": \"Empresa Teste LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n  \n  \"sacado\": \"Cliente Teste\",\n  \n  \"numero_documento\": \"123\",\n  \"nosso_numero\": \"140\",\n  \"valor_documento\": 100.00,\n  \"data_vencimento\": \"2025-12-31\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Exemplo minimalista com apenas campos obrigatórios"
+      }
+    },
+    {
+      "name": "10. Sicoob - Boleto Completo (Todos os Campos)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"pdf\",\n  \n  \"cedente\": \"Escola Exemplo de Educacao Infantil LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Rua das Escolas, 100 - Centro - Cidade Teste/MG - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n  \n  \"sacado\": [\n    \"Maria da Silva Teste\",\n    \"RUA EXEMPLO, 789 - BAIRRO NOVO\",\n    \"Cidade Teste - MG - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"222.333.444-55\",\n  \"sacado_endereco\": [\n    \"RUA EXEMPLO, 789\",\n    \"BAIRRO NOVO\"\n  ],\n  \"sacado_cidade\": \"Cidade Teste\",\n  \"sacado_uf\": \"MG\",\n  \"sacado_cep\": \"98765-432\",\n  \n  \"numero_documento\": \"FAT-2025-001\",\n  \"nosso_numero\": \"200\",\n  \"valor_documento\": 2500.00,\n  \"data_vencimento\": \"2025-12-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n  \n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n  \n  \"instrucoes\": [\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 0,033% ao dia\",\n    \"Desconto de R$ 100,00 até 05/12/2025\",\n    \"Em caso de dúvidas, entrar em contato: (31) 9999-9999\"\n  ],\n  \n  \"demonstrativo\": [\n    \"Mensalidade referente a Novembro/2025\",\n    \"Turma: 3º Ano A\",\n    \"Aluno: Maria da Silva Teste\",\n    \"Matrícula: 2025001\",\n    \"\",\n    \"Valor original: R$ 2.500,00\",\n    \"Desconto (até 05/12): R$ 100,00\",\n    \"Total com desconto: R$ 2.400,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Exemplo completo com todos os campos opcionais preenchidos"
+      }
+    },
+    {
+      "name": "11. Sicoob - Boleto com Desconto e Multa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"pdf\",\n  \n  \"cedente\": \"Academia Exemplo LTDA\",\n  \"cedente_documento\": \"22.333.444/0001-55\",\n  \"cedente_endereco\": \"Av. Fitness, 500 - Centro - Belo Horizonte/MG - CEP: 30100-000\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n  \n  \"sacado\": [\n    \"Carlos Alberto Santos - CPF: 333.444.555-66\",\n    \"Rua dos Esportes, 200 - Savassi\",\n    \"Belo Horizonte - MG - CEP: 30140-000\"\n  ],\n  \"sacado_documento\": \"333.444.555-66\",\n  \n  \"numero_documento\": \"MENS-2025-11\",\n  \"nosso_numero\": \"250\",\n  \"valor_documento\": 150.00,\n  \"data_vencimento\": \"2025-11-30\",\n  \n  \"instrucoes\": [\n    \"DESCONTO DE R$ 15,00 SE PAGO ATÉ 25/11/2025\",\n    \"APÓS VENCIMENTO COBRAR MULTA DE 2% (R$ 3,00)\",\n    \"APÓS VENCIMENTO COBRAR JUROS DE 0,033% AO DIA (R$ 0,05/dia)\",\n    \"Referente a: Mensalidade Novembro/2025\"\n  ],\n  \n  \"demonstrativo\": [\n    \"MENSALIDADE NOVEMBRO/2025\",\n    \"Plano: Gold\",\n    \"Aluno: Carlos Alberto Santos\",\n    \"Matrícula: 2025-500\",\n    \"\",\n    \"Valor: R$ 150,00\",\n    \"Desconto antecipação (até 25/11): R$ 15,00\",\n    \"Valor com desconto: R$ 135,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Exemplo de boleto com instruções de desconto antecipado e multa/juros"
+      }
+    },
+    {
+      "name": "12. Sicoob - Múltiplos Boletos em Sequência",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n  \n  \"cedente\": \"Condominio Residencial Exemplo\",\n  \"cedente_documento\": \"33.444.555/0001-66\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n  \n  \"sacado\": \"Apartamento 101 - Proprietário Teste\",\n  \n  \"numero_documento\": \"COND-2025-11-APT101\",\n  \"nosso_numero\": \"301\",\n  \"valor_documento\": 850.00,\n  \"data_vencimento\": \"2025-11-10\",\n  \n  \"instrucoes\": [\n    \"Taxa de condomínio - Novembro/2025\",\n    \"Apartamento 101 - Bloco A\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de 1% ao mês\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Use este template alterando 'nosso_numero' e 'numero_documento' para gerar múltiplos boletos. IMPORTANTE: Cada boleto deve ter nosso_numero único!"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}

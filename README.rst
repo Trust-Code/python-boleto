@@ -672,11 +672,223 @@ Os scripts de exemplo estão disponíveis após a instalação::
     # Gerar boleto em HTML
     $ html_pyboleto_sample.py
 
+.. _pyboleto-api-rest:
+
+API REST Flask e Testes com Postman
+====================================
+
+Este projeto inclui uma API REST Flask para geração de boletos e uma collection completa
+do Postman para testes. Ideal para integração com sistemas web e aplicações.
+
+Iniciar a API Flask
+-------------------
+
+**1. Ative o ambiente virtual e inicie o servidor:**
+
+::
+
+    $ cd python-boleto
+    $ source venv/bin/activate
+    (venv) $ python api/app.py
+
+**A API estará disponível em:** ``http://localhost:5000``
+
+**2. Verificar se está funcionando:**
+
+::
+
+    $ curl http://localhost:5000/api/health
+
+**Resposta esperada:**
+
+::
+
+    {
+      "status": "ok",
+      "message": "API de boletos funcionando"
+    }
+
+Endpoints Disponíveis
+---------------------
+
++----------+-------------------------+----------------------------------------------+
+| Método   | Endpoint                | Descrição                                    |
++==========+=========================+==============================================+
+| GET      | ``/api/health``         | Status da API                                |
++----------+-------------------------+----------------------------------------------+
+| GET      | ``/api/bancos``         | Lista bancos disponíveis                     |
++----------+-------------------------+----------------------------------------------+
+| POST     | ``/api/boleto/gerar``   | Gera boleto (JSON/PDF/HTML)                  |
++----------+-------------------------+----------------------------------------------+
+| POST     | ``/api/boleto/pdf``     | Download direto do PDF                       |
++----------+-------------------------+----------------------------------------------+
+| POST     | ``/api/boleto/html``    | Retorna HTML do boleto                       |
++----------+-------------------------+----------------------------------------------+
+
+Testes com Postman
+------------------
+
+**Collection pronta para importar:** ``postman_sicoob_examples.json``
+
+**Como importar no Postman:**
+
+1. Abra o Postman
+2. Clique em **Import**
+3. Selecione o arquivo ``postman_sicoob_examples.json``
+4. A collection "API Boletos Sicoob" aparecerá na sidebar com 12 exemplos prontos
+
+**Exemplos incluídos:**
+
+- Health check da API
+- Listar bancos disponíveis
+- Gerar boleto básico (JSON)
+- Gerar boleto com PDF (Base64)
+- Gerar boleto com HTML
+- Download direto de PDF/HTML
+- Boleto com desconto e multa
+- Boleto completo (todos os campos)
+- E mais...
+
+Exemplos JSON Prontos
+----------------------
+
+A pasta ``exemplos_json/`` contém 8 arquivos JSON prontos para uso:
+
+::
+
+    exemplos_json/
+    ├── 01_basico_json.json              # Boleto simples
+    ├── 02_com_pdf.json                  # Com PDF (Base64)
+    ├── 03_com_html.json                 # Com HTML
+    ├── 04_ambos_pdf_html.json           # PDF + HTML
+    ├── 05_empresa_telecom_vox.json      # Caso real - Telecom
+    ├── 06_academia_desconto_multa.json  # Com desconto/multa
+    ├── 07_condominio.json               # Taxa de condomínio
+    ├── 08_completo_todos_campos.json    # Todos os campos
+    └── README.md                        # Documentação
+
+**Uso com cURL:**
+
+::
+
+    # Gerar boleto básico
+    $ curl -X POST http://localhost:5000/api/boleto/gerar \
+      -H "Content-Type: application/json" \
+      -d @exemplos_json/01_basico_json.json
+
+    # Download direto de PDF
+    $ curl -X POST http://localhost:5000/api/boleto/pdf \
+      -H "Content-Type: application/json" \
+      -d @exemplos_json/02_com_pdf.json \
+      --output boleto.pdf
+
+Scripts Automatizados
+---------------------
+
+**1. Testar todos os exemplos automaticamente:**
+
+::
+
+    $ source venv/bin/activate
+    (venv) $ python test_all_examples.py
+
+**Saída:**
+
+::
+
+    🧪 TESTE AUTOMATIZADO - API BOLETOS SICOOB
+    ✅ API está rodando!
+    📁 Encontrados 8 arquivos para testar
+
+    ============================================================
+    📄 Testando: 01_basico_json.json
+    ============================================================
+    ✅ Boleto gerado com sucesso!
+       - Linha Digitável: 75691.31753 01055.961005 00014.080015...
+    ...
+    Total: 8/8 testes passaram
+    🎉 Todos os testes passaram!
+
+**2. Decodificar PDF Base64:**
+
+::
+
+    # De string Base64 direto
+    $ python decode_pdf_base64.py "JVBERi0xLjQK..." boleto.pdf
+
+    # De arquivo JSON da API
+    $ python decode_pdf_base64.py --json response.json boleto.pdf
+
+**3. Teste rápido (Bash):**
+
+::
+
+    $ ./quick_test.sh
+
+Documentação Completa
+---------------------
+
+Para instruções detalhadas, troubleshooting e exemplos avançados, consulte:
+
+- ``GUIA_TESTES_POSTMAN_SICOOB.md`` - Guia completo com todos os detalhes
+- ``TESTES_POSTMAN_INDICE.md`` - Índice de todos os recursos
+- ``exemplos_json/README.md`` - Documentação dos exemplos JSON
+- ``api/exemplo_uso_sicoob.py`` - 5 exemplos Python para a API
+
+Exemplo Rápido - API REST
+--------------------------
+
+**Gerar boleto Sicoob via API (cURL):**
+
+::
+
+    curl -X POST http://localhost:5000/api/boleto/gerar \
+      -H "Content-Type: application/json" \
+      -d '{
+        "codigo_banco": "756",
+        "formato": "json",
+        "cedente": "Empresa Teste LTDA",
+        "cedente_documento": "11.222.333/0001-81",
+        "agencia_cedente": "3175",
+        "conta_cedente": "1063679",
+        "codigo_beneficiario": "559610",
+        "carteira": "1",
+        "sacado": "Cliente Teste",
+        "numero_documento": "123",
+        "nosso_numero": "140",
+        "valor_documento": 100.00,
+        "data_vencimento": "2025-12-31"
+      }'
+
+**Resposta:**
+
+::
+
+    {
+      "sucesso": true,
+      "dados": {
+        "linha_digitavel": "75691.31753 01055.961005 00014.080015 2 13180000010000",
+        "codigo_barras": "75692131800000100003175310105596100001408001",
+        "nosso_numero_formatado": "140-8",
+        "valor_documento": "100.00",
+        ...
+      }
+    }
+
+**Download direto de PDF:**
+
+::
+
+    curl -X POST http://localhost:5000/api/boleto/pdf \
+      -H "Content-Type: application/json" \
+      -d @exemplos_json/02_com_pdf.json \
+      --output boleto_sicoob.pdf
+
 .. _pyboleto-license:
 
 License
 =======
 
-Este software é licenciado sob a `New BSD License`. Veja o arquivo 
+Este software é licenciado sob a `New BSD License`. Veja o arquivo
 ``LICENSE`` na raiz do projeto para ler o texto completo.
 .. vim:tw=0:sw=4:et

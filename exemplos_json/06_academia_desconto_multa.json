@@ -1,0 +1,51 @@
+{
+  "codigo_banco": "756",
+  "formato": "pdf",
+
+  "cedente": "Academia Exemplo LTDA",
+  "cedente_documento": "22.333.444/0001-55",
+  "cedente_endereco": "Av. Fitness, 500 - Centro - Belo Horizonte/MG - CEP: 30100-000",
+  "agencia_cedente": "3175",
+  "conta_cedente": "1063679",
+  "codigo_beneficiario": "559610",
+  "carteira": "1",
+
+  "sacado": [
+    "Carlos Alberto Santos - CPF: 333.444.555-66",
+    "Rua dos Esportes, 200 - Savassi",
+    "Belo Horizonte - MG - CEP: 30140-000"
+  ],
+  "sacado_documento": "333.444.555-66",
+  "sacado_endereco": [
+    "Rua dos Esportes, 200",
+    "Savassi"
+  ],
+  "sacado_cidade": "Belo Horizonte",
+  "sacado_uf": "MG",
+  "sacado_cep": "30140-000",
+
+  "numero_documento": "MENS-2025-11",
+  "nosso_numero": "250",
+  "valor_documento": 150.00,
+  "data_vencimento": "2025-11-30",
+  "data_documento": "2025-11-12",
+  "data_processamento": "2025-11-12",
+
+  "instrucoes": [
+    "DESCONTO DE R$ 15,00 SE PAGO ATÉ 25/11/2025",
+    "APÓS VENCIMENTO COBRAR MULTA DE 2% (R$ 3,00)",
+    "APÓS VENCIMENTO COBRAR JUROS DE 0,033% AO DIA (R$ 0,05/dia)",
+    "Referente a: Mensalidade Novembro/2025"
+  ],
+
+  "demonstrativo": [
+    "MENSALIDADE NOVEMBRO/2025",
+    "Plano: Gold",
+    "Aluno: Carlos Alberto Santos",
+    "Matrícula: 2025-500",
+    "",
+    "Valor: R$ 150,00",
+    "Desconto antecipação (até 25/11): R$ 15,00",
+    "Valor com desconto: R$ 135,00"
+  ]
+}
