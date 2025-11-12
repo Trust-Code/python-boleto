@@ -1,0 +1,40 @@
+{
+  "codigo_banco": "756",
+  "formato": "pdf",
+
+  "cedente": "Condominio Residencial Exemplo",
+  "cedente_documento": "33.444.555/0001-66",
+  "cedente_endereco": "Rua das Flores, 500 - Bairro Jardim - Belo Horizonte/MG",
+  "agencia_cedente": "3175",
+  "conta_cedente": "1063679",
+  "codigo_beneficiario": "559610",
+  "carteira": "1",
+
+  "sacado": [
+    "Apartamento 101 - Maria Silva Teste",
+    "Rua das Flores, 500 - Apto 101",
+    "Belo Horizonte - MG - CEP: 30000-000"
+  ],
+  "sacado_documento": "444.555.666-77",
+
+  "numero_documento": "COND-2025-11-APT101",
+  "nosso_numero": "301",
+  "valor_documento": 850.00,
+  "data_vencimento": "2025-11-10",
+
+  "instrucoes": [
+    "Taxa de condomínio - Novembro/2025",
+    "Apartamento 101 - Bloco A",
+    "Multa de 2% após vencimento",
+    "Juros de 1% ao mês"
+  ],
+
+  "demonstrativo": [
+    "TAXA DE CONDOMÍNIO - NOVEMBRO/2025",
+    "Apartamento 101 - Bloco A",
+    "",
+    "Taxa básica: R$ 750,00",
+    "Fundo de reserva: R$ 100,00",
+    "Total: R$ 850,00"
+  ]
+}

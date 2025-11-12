@@ -1,0 +1,47 @@
+{
+  "codigo_banco": "756",
+  "formato": "pdf",
+
+  "cedente": "Escola Exemplo de Educacao Infantil LTDA",
+  "cedente_documento": "11.222.333/0001-81",
+  "cedente_endereco": "Rua das Escolas, 100 - Centro - Cidade Teste/MG - CEP: 12345-678",
+  "agencia_cedente": "3175",
+  "conta_cedente": "1063679",
+
+  "codigo_beneficiario": "559610",
+  "carteira": "1",
+
+  "sacado": [
+    "Empresa Teste LTDA - CNPJ: 11.444.777/0001-61",
+    "RUA EXEMPLO, 456 - CENTRO",
+    "Cidade Teste - MG - CEP: 12345-678"
+  ],
+  "sacado_documento": "11.444.777/0001-61",
+  "sacado_endereco": [
+    "RUA EXEMPLO, 456",
+    "Cidade Teste - MG"
+  ],
+  "sacado_cidade": "Cidade Teste",
+  "sacado_uf": "MG",
+  "sacado_cep": "12345-678",
+
+  "numero_documento": "2126",
+  "nosso_numero": "139",
+  "valor_documento": 1389.50,
+  "data_vencimento": "2025-11-05",
+  "data_documento": "2025-10-21",
+  "data_processamento": "2025-10-21",
+
+  "instrucoes": [
+    "Mensalidade - 2 Periodo B - 11a",
+    "Aluno Teste",
+    "DESCONTO DE R$ 69,48 ATE 05/11/2025",
+    "APOS VENCIMENTO MULTA DE R$ 27,79",
+    "APOS VENCIMENTO JUROS DE R$ 0,48 AO DIA"
+  ],
+
+  "demonstrativo": [
+    "Mensalidade - 2 Periodo B - 11a",
+    "Aluno Teste"
+  ]
+}

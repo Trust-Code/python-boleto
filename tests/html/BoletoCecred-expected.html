@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <title>Boleto bancário</title>
+      <meta charset="utf-8" />
+      <style>
+        html,body {margin:0;padding:0}
+        hr {border:1px dashed #000}
+        p {margin:0}
+        table {table-layout:fixed}
+        table td {overflow:hidden;white-space: nowrap}
+        .pagina {width:750px;font-family:Helvetica, Arial, "Lucida Grande", sans-serif;font-size:12px;margin:40px auto;}
+        .recibo-sacado {margin-bottom:50px}
+        .demonstrativo {height:190px}
+        .demonstrativo-content,.instrucoes-content {padding:3px}
+        .autenticacao-mecanica {height:80px}
+        .recibo-caixa {margin-top:30px}
+        .cabecalho td {border-bottom:4px solid #000;vertical-align:bottom;padding:0}
+        .cabecalho td.banco-logo {width:170px}
+        .cabecalho td.banco-logo img {float:left;margin:0;padding:0}
+        .cabecalho td.banco-codigo {width:70px;font-size:22px;font-weight:700;text-align:center}
+        .cabecalho td.bol-linha-digitavel {border-right:none;text-align:right;font-size:16px;font-weight:700}
+        .cabecalho .linhas-v {border-left:3px solid #000;border-right:3px solid #000}
+        .corpo td {border-bottom:1px solid #000;border-right:1px solid #000;vertical-align:top;height:27px;padding:0 2px}
+        .corpo td.linha-vazia {border-bottom:none}
+        .recibo-sacado .corpo tr td:last-child {border-right:none;text-align:left}
+        .recibo-caixa .corpo tr td:last-child {border-right:none;text-align:right;width:140px}
+        .rodape td {border:none;vertical-align:top;padding-left:2px}
+        .rodape td.bol-codigo-barras {padding:8px 6px}
+        .rotulo {text-align:left;font-size:9px;margin-bottom:2px}
+        .autenticacao-mecanica .rotulo {text-align:right}
+        tr.linha-grossa td, td.linha-grossa {border-bottom:3px solid #000}
+        .recibo-sacado .corpo .col-cedente-agencia,.recibo-sacado .corpo .col-cedente-documento {width:130px}
+        .recibo-sacado .corpo .col-vencimento {width:100px}
+        .recibo-caixa .corpo .col-data-documento {width:120px}
+        .recibo-caixa .corpo .col-numero-documento {width:140px}
+        .recibo-caixa .rodape .col-sacado {width:40px}
+        .recibo-caixa .rodape .col-codigo-baixa {width:210px}
+        .cabecalho,.corpo,.rodape {width:100%;border-collapse:collapse}
+        .recibo-caixa .corpo .col-especie-documento,.recibo-caixa .corpo .col-aceite {width:70px}
+        .bol-codigo-barras {height:40px}
+        #barcode {height: 60px}
+        #barcode span {margin: 0;padding-bottom: 34px;height: 16px}
+        .n {border-left: 1px solid}
+        .w {border-left: 3px solid}
+        .n, .w {border-color: #000}
+        .s {border-color: #fff}
+        /* @media print{ .pagina {page-break-after:always} } */
+      </style>
+    </head>
+    <body>
+      <div class="pagina">
+<div class="recibo-sacado">
+  <table class="cabecalho">
+    <tbody>
+      <tr>
+        <td class="banco-logo">
+          <img src="data:image/jpeg;base64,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" alt="Logo do banco" />
+        </td>
+        <td class="banco-codigo">
+          <div class="linhas-v">085-1</div>
+        </td>
+        <td class="bol-linha-digitavel">Recibo do Sacado</td>
+      </tr>
+    </tbody>
+  </table>
+  <table class="corpo">
+    <tbody>
+      <tr>
+        <td>
+          <div class="rotulo">Cedente</div>
+          Empresa Teste LTDA
+        </td>
+        <td class="col-cedente-agencia">
+          <div class="rotulo">Agência/Código Cedente</div>
+          1234/123456
+        </td>
+        <td class="col-cedente-documento">
+          <div class="rotulo">CPF/CNPJ Cedente</div> 000.000.001-91
+        </td>
+        <td class="col-vencimento">
+          <div class="rotulo">Vencimento</div> 31/12/2024
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div class="rotulo">Sacado</div> Cliente Teste 1
+        </td>
+        <td>
+          <div class="rotulo">Nosso Número</div> 123456123456789
+        </td>
+        <td>
+          <div class="rotulo">N. do documento</div> 12345
+        </td>
+        <td>
+          <div class="rotulo">Data Documento</div> 01/01/2024
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3">
+          <div class="rotulo">Endereço Cedente</div>  -  -  -  - 
+        </td>
+        <td width="100px" class="col-dir">
+          <div class="rotulo">Valor Documento</div> 100,00
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="demonstrativo">
+  <div class="rotulo">Demonstrativo</div>
+  <div class="demonstrativo-content"></div>
+</div>
+<div class="autenticacao-mecanica">
+  <div class="rotulo">Autenticação Mecânica</div>
+</div>
+<hr /><div class="recibo-caixa">
+  <table class="cabecalho">
+    <tbody>
+      <tr>
+        <td class="banco-logo">
+          <img src="data:image/jpeg;base64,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" alt="Logo do banco" />
+        </td>
+        <td class="banco-codigo">
+          <div class="linhas-v">085-1</div>
+        </td>
+        <td class="bol-linha-digitavel">08596.54329 10012.345616 23456.789017 7 99470000010000</td>
+      </tr>
+    </tbody>
+  </table>
+  <table class="corpo">
+    <tbody>
+      <tr>
+        <td colspan="6">
+          <div class="rotulo">Local de pagamento</div> Pagável Preferencialmente nas Cooperativas do sistema Cecred. Após venc. somente na cooperativa
+        </td>
+        <td>
+          <div class="rotulo">Vencimento</div> 31/12/2024
+        </td>
+      </tr>
+      <tr>
+        <td colspan="6">
+          <div class="rotulo">Cedente</div> Empresa Teste LTDA
+        </td>
+        <td>
+          <div class="rotulo">Agência/Código cedente</div>
+          1234/123456
+        </td>
+      </tr>
+      <tr>
+        <td class="col-data-documento">
+          <div class="rotulo">Data do documento</div> 01/01/2024
+        </td>
+        <td class="col-numero-documento" colspan="2">
+          <div class="rotulo">N. do documento</div> 12345
+        </td>
+        <td class="col-especie-documento">
+          <div class="rotulo">Espécie doc</div> DM
+        </td>
+        <td class="col-aceite">
+          <div class="rotulo">Aceite</div> N
+        </td>
+        <td>
+          <div class="rotulo">Data processamento</div> 01/01/2024
+        </td>
+        <td>
+          <div class="rotulo">Nosso número</div> 123456123456789
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div class="rotulo">Uso do banco</div>
+        </td>
+        <td>
+          <div class="rotulo">Carteira</div> 1
+        </td>
+        <td>
+          <div class="rotulo">Espécie</div> R$
+        </td>
+        <td colspan="2">
+          <div class="rotulo">Quantidade</div> 
+        </td>
+        <td>
+          <div class="rotulo">Valor</div> 
+        </td>
+        <td>
+          <div class="rotulo">(=) Valor documento</div> 100,00
+        </td>
+      </tr>
+      <tr>
+        <td colspan="6" rowspan="5" class="linha-grossa">
+          <div class="rotulo">Instruções
+          (Todas as informações deste bloqueto são de exclusiva
+           responsabilidade do cedente)</div>
+           <div class="instrucoes-content"></div>
+        </td>
+        <td>
+          <div class="rotulo">(-) Descontos/Abatimentos</div> 
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div class="rotulo">(-) Outras deduções</div>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div class="rotulo">(+) Mora/Multa</div>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <div class="rotulo">(+) Outros acréscimos</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="linha-grossa">
+          <div class="rotulo">(=) Valor cobrado</div> 100,00
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <table class="rodape">
+    <tbody>
+      <tr>
+        <td class="col-sacado"><div class="rotulo">Sacado</div></td>
+        <td colspan="3"><p>Cliente Teste 1</p><p>Rua Exemplo, 123 - Centro</p><p>Cidade Teste - UF - CEP: 12345-678</p></td>
+      </tr>
+      <tr class="linha-grossa">
+        <td colspan="3">
+          <div class="rotulo">Sacador / Avalista</div>
+        </td>
+        <td class="col-codigo-baixa">
+          <div class="rotulo">Código de baixa</div>
+        </td>
+      </tr>
+      <tr>
+      <td colspan="3" class="bol-codigo-barras">
+         <div id="barcode"><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="w s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="w s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="w s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="n"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="w"></span><span class="n s"></span><span class="n"></span><span class="w s"></span><span class="w"></span><span class="n s"></span><span class="n"></span></div>
+      </td>
+      <td>
+        <div class="rotulo">Autenticação Mecânica / Ficha de Compensação</div>
+      </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<hr /></div><div class="pagina"></div></body></html>

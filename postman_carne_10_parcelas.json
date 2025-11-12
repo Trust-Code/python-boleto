@@ -1,0 +1,280 @@
+{
+  "info": {
+    "name": "API Boletos - Carnê 10 Prestações",
+    "description": "Collection para testar geração de carnê com 10 prestações mensais. Cada requisição gera uma parcela do carnê.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Carnê - Parcela 01/10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-01\",\n  \"nosso_numero\": \"100001\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2025-12-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 01/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 01/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Primeira parcela do carnê - Vencimento: 15/12/2025"
+      }
+    },
+    {
+      "name": "Carnê - Parcela 02/10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-02\",\n  \"nosso_numero\": \"100002\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2026-01-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 02/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 02/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Segunda parcela do carnê - Vencimento: 15/01/2026"
+      }
+    },
+    {
+      "name": "Carnê - Parcela 03/10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-03\",\n  \"nosso_numero\": \"100003\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2026-02-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 03/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 03/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Terceira parcela do carnê - Vencimento: 15/02/2026"
+      }
+    },
+    {
+      "name": "Carnê - Parcela 04/10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-04\",\n  \"nosso_numero\": \"100004\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2026-03-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 04/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 04/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Quarta parcela do carnê - Vencimento: 15/03/2026"
+      }
+    },
+    {
+      "name": "Carnê - Parcela 05/10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-05\",\n  \"nosso_numero\": \"100005\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2026-04-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 05/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 05/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Quinta parcela do carnê - Vencimento: 15/04/2026"
+      }
+    },
+    {
+      "name": "Carnê - Parcela 06/10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-06\",\n  \"nosso_numero\": \"100006\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2026-05-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 06/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 06/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Sexta parcela do carnê - Vencimento: 15/05/2026"
+      }
+    },
+    {
+      "name": "Carnê - Parcela 07/10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-07\",\n  \"nosso_numero\": \"100007\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2026-06-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 07/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 07/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Sétima parcela do carnê - Vencimento: 15/06/2026"
+      }
+    },
+    {
+      "name": "Carnê - Parcela 08/10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-08\",\n  \"nosso_numero\": \"100008\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2026-07-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 08/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 08/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Oitava parcela do carnê - Vencimento: 15/07/2026"
+      }
+    },
+    {
+      "name": "Carnê - Parcela 09/10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-09\",\n  \"nosso_numero\": \"100009\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2026-08-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 09/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 09/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Nona parcela do carnê - Vencimento: 15/08/2026"
+      }
+    },
+    {
+      "name": "Carnê - Parcela 10/10",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"json\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-10\",\n  \"nosso_numero\": \"100010\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2026-09-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 10/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 10/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\",\n    \"\",\n    \"ÚLTIMA PARCELA - Obrigado pela preferência!\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Décima parcela do carnê - Vencimento: 15/09/2026 - ÚLTIMA PARCELA"
+      }
+    },
+    {
+      "name": "Carnê - Gerar Parcela 01 com PDF",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_banco\": \"756\",\n  \"formato\": \"pdf\",\n\n  \"cedente\": \"Loja de Móveis e Eletrodomésticos LTDA\",\n  \"cedente_documento\": \"11.222.333/0001-81\",\n  \"cedente_endereco\": \"Av. Comercial, 500 - Centro - Cidade Exemplo/SP - CEP: 12345-678\",\n  \"agencia_cedente\": \"3175\",\n  \"conta_cedente\": \"1063679\",\n  \"codigo_beneficiario\": \"559610\",\n  \"carteira\": \"1\",\n\n  \"sacado\": [\n    \"João da Silva Santos\",\n    \"Rua das Flores, 123 - Jardim Primavera\",\n    \"Cidade Exemplo - SP - CEP: 98765-432\"\n  ],\n  \"sacado_documento\": \"123.456.789-00\",\n  \"sacado_endereco\": [\n    \"Rua das Flores, 123\",\n    \"Jardim Primavera\"\n  ],\n  \"sacado_cidade\": \"Cidade Exemplo\",\n  \"sacado_uf\": \"SP\",\n  \"sacado_cep\": \"98765-432\",\n\n  \"numero_documento\": \"VENDA-2025-001-01\",\n  \"nosso_numero\": \"100001\",\n  \"valor_documento\": 350.00,\n  \"data_vencimento\": \"2025-12-15\",\n  \"data_documento\": \"2025-11-12\",\n  \"data_processamento\": \"2025-11-12\",\n\n  \"especie\": \"R$\",\n  \"especie_documento\": \"DM\",\n  \"aceite\": \"N\",\n  \"local_pagamento\": \"Pagável em qualquer banco até o vencimento\",\n\n  \"instrucoes\": [\n    \"Parcela 01/10 - Compra de Sofá 3 Lugares\",\n    \"Não receber após o vencimento\",\n    \"Multa de 2% após vencimento\",\n    \"Juros de mora de 1% ao mês\"\n  ],\n\n  \"demonstrativo\": [\n    \"CARNÊ DE PAGAMENTO - PARCELA 01/10\",\n    \"Venda: 2025-001\",\n    \"Produto: Sofá 3 Lugares Retrátil\",\n    \"Valor total: R$ 3.500,00\",\n    \"Entrada: R$ 0,00\",\n    \"10x de R$ 350,00\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/boleto/gerar",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "boleto", "gerar"]
+        },
+        "description": "Exemplo de geração com PDF em Base64. Retorna linha_digitavel, codigo_barras e pdf_base64. Para gerar outras parcelas com PDF, altere numero_documento, nosso_numero e data_vencimento."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}

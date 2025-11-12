@@ -10,6 +10,7 @@
 
 """
 import os
+from datetime import date, datetime
 
 from reportlab.graphics.barcode.common import I2of5
 from reportlab.lib.colors import black
@@ -17,6 +18,26 @@ from reportlab.lib.pagesizes import A4, landscape as pagesize_landscape
 from reportlab.lib.units import mm, cm
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
+
+
+def format_date_for_display(date_value):
+    """Formata uma data para exibição, tratando tanto objetos date quanto strings"""
+    if not date_value:
+        return ''
+    if isinstance(date_value, str):
+        # Se já é string, tenta converter para date e depois formatar
+        # ou retorna como está se já estiver no formato DD/MM/YYYY
+        if '/' in date_value and len(date_value) == 10:
+            return date_value  # Já está no formato DD/MM/YYYY
+        try:
+            # Tenta converter de YYYY-MM-DD para DD/MM/YYYY
+            dt = datetime.strptime(date_value, '%Y-%m-%d').date()
+            return dt.strftime('%d/%m/%Y')
+        except:
+            return date_value
+    if isinstance(date_value, (date, datetime)):
+        return date_value.strftime('%d/%m/%Y')
+    return ''
 
 
 class BoletoPDF(object):
@@ -137,12 +158,12 @@ class BoletoPDF(object):
         self.pdf_canvas.drawString(
             self.space,
             (((linha_inicial + 0) * self.height_line)) + self.space,
-            boleto_dados.format_nosso_numero()
+            boleto_dados.nosso_numero_formatado
         )
         self.pdf_canvas.drawString(
             self.width_canhoto - (35 * mm) + self.space,
             (((linha_inicial + 0) * self.height_line)) + self.space,
-            boleto_dados.data_vencimento.strftime('%d/%m/%Y')
+            format_date_for_display(boleto_dados.data_vencimento)
         )
         self.pdf_canvas.drawString(
             self.space,
@@ -338,7 +359,7 @@ class BoletoPDF(object):
         self.pdf_canvas.drawString(
             self.width - (30 * mm) + self.space,
             (((linha_inicial + 2) * self.height_line)) + self.space,
-            boleto_dados.data_vencimento.strftime('%d/%m/%Y')
+            format_date_for_display(boleto_dados.data_vencimento)
         )
 
         # Take care of long field
@@ -359,7 +380,7 @@ class BoletoPDF(object):
         self.pdf_canvas.drawString(
             self.width - (30 * mm) - (35 * mm) - (40 * mm) + self.space,
             (((linha_inicial + 1) * self.height_line)) + self.space,
-            boleto_dados.format_nosso_numero()
+            boleto_dados.nosso_numero_formatado
         )
         self.pdf_canvas.drawString(
             self.width - (30 * mm) - (35 * mm) + self.space,
@@ -369,7 +390,7 @@ class BoletoPDF(object):
         self.pdf_canvas.drawString(
             self.width - (30 * mm) + self.space,
             (((linha_inicial + 1) * self.height_line)) + self.space,
-            boleto_dados.data_documento.strftime('%d/%m/%Y')
+            format_date_for_display(boleto_dados.data_documento)
         )
 
         valor_documento = self._formataValorParaExibir(
@@ -662,7 +683,7 @@ class BoletoPDF(object):
         self.pdf_canvas.drawString(
             0,
             y + self.space,
-            boleto_dados.data_documento.strftime('%d/%m/%Y')
+            format_date_for_display(boleto_dados.data_documento)
         )
         self.pdf_canvas.drawString(
             (30 * mm) + self.space,
@@ -682,12 +703,12 @@ class BoletoPDF(object):
         self.pdf_canvas.drawString(
             ((30 + 40 + 40) * mm) + self.space,
             y + self.space,
-            boleto_dados.data_processamento.strftime('%d/%m/%Y')
+            format_date_for_display(boleto_dados.data_processamento)
         )
         self.pdf_canvas.drawRightString(
             self.width - 2 * self.space,
             y + self.space,
-            boleto_dados.format_nosso_numero()
+            boleto_dados.nosso_numero_formatado
         )
         self.pdf_canvas.setFont('Helvetica', self.font_size_title)
 
@@ -738,7 +759,7 @@ class BoletoPDF(object):
         self.pdf_canvas.drawRightString(
             self.width - 2 * self.space,
             y + self.space,
-            boleto_dados.data_vencimento.strftime('%d/%m/%Y')
+            format_date_for_display(boleto_dados.data_vencimento)
         )
         self.pdf_canvas.setFont('Helvetica', self.font_size_title)
 

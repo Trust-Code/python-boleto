@@ -1,0 +1,58 @@
+{
+  "codigo_banco": "756",
+  "formato": "pdf",
+
+  "cedente": "Escola Exemplo de Educacao Infantil LTDA",
+  "cedente_documento": "11.222.333/0001-81",
+  "cedente_endereco": "Rua das Escolas, 100 - Centro - Cidade Teste/MG - CEP: 12345-678",
+  "agencia_cedente": "3175",
+  "conta_cedente": "1063679",
+
+  "codigo_beneficiario": "559610",
+  "carteira": "1",
+
+  "sacado": [
+    "Maria da Silva Teste",
+    "RUA EXEMPLO, 789 - BAIRRO NOVO",
+    "Cidade Teste - MG - CEP: 98765-432"
+  ],
+  "sacado_documento": "222.333.444-55",
+  "sacado_endereco": [
+    "RUA EXEMPLO, 789",
+    "BAIRRO NOVO"
+  ],
+  "sacado_cidade": "Cidade Teste",
+  "sacado_uf": "MG",
+  "sacado_cep": "98765-432",
+
+  "numero_documento": "FAT-2025-001",
+  "nosso_numero": "500",
+  "valor_documento": 2500.00,
+  "data_vencimento": "2025-12-15",
+  "data_documento": "2025-11-12",
+  "data_processamento": "2025-11-12",
+
+  "especie": "R$",
+  "especie_documento": "DM",
+  "aceite": "N",
+  "local_pagamento": "Pagável em qualquer banco até o vencimento",
+
+  "instrucoes": [
+    "Não receber após o vencimento",
+    "Multa de 2% após vencimento",
+    "Juros de mora de 0,033% ao dia",
+    "Desconto de R$ 100,00 até 05/12/2025",
+    "Em caso de dúvidas, entrar em contato: (31) 9999-9999"
+  ],
+
+  "demonstrativo": [
+    "Mensalidade referente a Novembro/2025",
+    "Turma: 3º Ano A",
+    "Aluno: Maria da Silva Teste",
+    "Matrícula: 2025001",
+    "",
+    "Valor original: R$ 2.500,00",
+    "Desconto (até 05/12): R$ 100,00",
+    "Total com desconto: R$ 2.400,00"
+  ]
+}

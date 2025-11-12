@@ -1,0 +1,133 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python3-boleto"
+dynamic = ["version"]
+description = "Python Library to create 'boletos de cobrança bancária' for several Brazilian banks"
+readme = "README.rst"
+authors = [
+    {name = "Trust-Code", email = "suporte@trustcode.com.br"}
+]
+license = {text = "BSD"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: BSD License",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Framework :: Django",
+]
+keywords = ["boleto", "banking", "brazil", "finance"]
+requires-python = ">=3.9"
+dependencies = [
+    "reportlab",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+    "coverage>=7.0",
+    "sphinx>=6.0",
+    "sphinx-rtd-theme>=1.0",
+]
+test = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "coverage>=7.0",
+]
+lint = [
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+docs = [
+    "sphinx>=6.0",
+    "sphinx-rtd-theme>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Trust-Code/python-boleto"
+Download = "http://pypi.python.org/pypi/pyboleto"
+Repository = "https://github.com/Trust-Code/python-boleto"
+"Bug Tracker" = "https://github.com/Trust-Code/python-boleto/issues"
+
+[project.scripts]
+pdf_pyboleto_sample = "bin.pdf_pyboleto_sample:main"
+html_pyboleto_sample = "bin.html_pyboleto_sample:main"
+
+[tool.setuptools]
+zip-safe = false
+packages = ["pyboleto", "pyboleto.bank", "tests"]
+
+[tool.setuptools.package-data]
+pyboleto = ["media/*.jpg", "media/*.png", "templates/*.html"]
+tests = ["xml/*.xml"]
+
+[tool.setuptools.dynamic]
+version = {attr = "pyboleto.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["pyboleto"]
+omit = ["*/tests/*", "*/test_*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+ignore = [
+    "E501", # line too long, handled by formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.sphinx]
+source-dir = "docs/"
+build-dir = "docs/_build"

@@ -19,6 +19,9 @@ class BoletoException(Exception):
 
 
 _EPOCH = datetime.date(1997, 10, 7)
+# Nova época para o segundo período (conforme FEBRABAN)
+# A partir de 22/02/2025, o fator de vencimento reinicia em 1000
+_EPOCH_NEW = datetime.date(2025, 2, 22)
 
 
 class CustomProperty(object):
@@ -161,6 +164,22 @@ class BoletoData(object):
         self.sacado_endereco = kwargs.pop('sacado_endereco', "")
         self.sacado_bairro = kwargs.pop('sacado_bairro', "")
         self.sacado_cep = kwargs.pop('sacado_cep', "")
+
+        # Discount fields
+        self.data_desconto = kwargs.pop('data_desconto', None)
+        self.tipo_desconto = kwargs.pop('tipo_desconto', None)
+        self.percentual_desconto = kwargs.pop('percentual_desconto', None)
+
+        # Fine fields
+        self.data_multa = kwargs.pop('data_multa', None)
+        self.tipo_multa = kwargs.pop('tipo_multa', None)
+        self.percentual_multa = kwargs.pop('percentual_multa', None)
+
+        # Interest fields
+        self.data_juros = kwargs.pop('data_juros', None)
+        self.tipo_juros = kwargs.pop('tipo_juros', None)
+        self.taxa_juros = kwargs.pop('taxa_juros', None)
+
         if kwargs:
             raise TypeError("Paramêtro(s) desconhecido: %r" % (kwargs, ))
         self._cedente_endereco = None
@@ -171,6 +190,8 @@ class BoletoData(object):
         self._valor_documento = None
         self._valor_desconto = None
         self._valor_cobrado = None
+        self._valor_multa = None
+        self._valor_juros = None
         self.label_cedente = 'Agência/Código beneficiário'
 
     @property
@@ -211,11 +232,23 @@ class BoletoData(object):
                      value,
                      len(value)))
 
-        due_date_days = (self.data_vencimento - _EPOCH).days
-        if not (9999 >= due_date_days >= 0):
-            raise TypeError(
-                "Invalid date, must be between 1997/07/01 and "
-                "2024/11/15")
+        # Cálculo do fator de vencimento conforme FEBRABAN
+        # Período 1: 07/10/1997 a 21/02/2025 (dias 0000 a 9999)
+        # Período 2: A partir de 22/02/2025 (dias 1000 a 9999, reinicia ciclo)
+        if self.data_vencimento >= _EPOCH_NEW:
+            # Período 2: Usa nova época e adiciona offset de 1000
+            due_date_days = (self.data_vencimento - _EPOCH_NEW).days + 1000
+            if not (1000 <= due_date_days <= 9999):
+                raise TypeError(
+                    "Invalid date for period 2, must be between 2025/02/22 and "
+                    "2049/09/08 (days 1000-9999)")
+        else:
+            # Período 1: Usa época original
+            due_date_days = (self.data_vencimento - _EPOCH).days
+            if not (0 <= due_date_days <= 9999):
+                raise TypeError(
+                    "Invalid date for period 1, must be between 1997/10/07 and "
+                    "2025/02/21 (days 0-9999)")
         num = "%s%1s%04d%010d%24s" % (self.codigo_banco,
                                       self.moeda,
                                       due_date_days,
@@ -357,6 +390,28 @@ class BoletoData(object):
         else:
             self._valor_cobrado = Decimal(str(val))
     valor_cobrado = property(_get_valor_cobrado, _set_valor_cobrado)
+
+    def _get_valor_multa(self):
+        if self._valor_multa is not None:
+            return "%.2f" % self._valor_multa
+
+    def _set_valor_multa(self, val):
+        if type(val) is Decimal:
+            self._valor_multa = val
+        else:
+            self._valor_multa = Decimal(str(val))
+    valor_multa = property(_get_valor_multa, _set_valor_multa)
+
+    def _get_valor_juros(self):
+        if self._valor_juros is not None:
+            return "%.2f" % self._valor_juros
+
+    def _set_valor_juros(self, val):
+        if type(val) is Decimal:
+            self._valor_juros = val
+        else:
+            self._valor_juros = Decimal(str(val))
+    valor_juros = property(_get_valor_juros, _set_valor_juros)
 
     """Valor do Documento convertido para :class:`Decimal`.
 
@@ -521,3 +576,136 @@ class BoletoData(object):
         if r == 1:
             resto = soma % 11
             return resto
+
+    def validar_datas(self):
+        """Valida as datas de desconto, multa e juros em relação à data de vencimento
+
+        Regras de validação:
+        - data_desconto deve ser anterior ou igual à data_vencimento
+        - data_multa deve ser posterior ou igual à data_vencimento
+        - data_juros deve ser posterior ou igual à data_vencimento
+
+        :raises BoletoException: Se alguma data for inválida
+        """
+        # Validar data de desconto
+        if self.data_desconto:
+            if not isinstance(self.data_desconto, datetime.date):
+                raise BoletoException(
+                    'data_desconto deve ser do tipo datetime.date')
+            if not self.data_vencimento:
+                raise BoletoException(
+                    'data_vencimento deve ser informada para validar data_desconto')
+            if self.data_desconto > self.data_vencimento:
+                raise BoletoException(
+                    'data_desconto (%s) deve ser anterior ou igual à data_vencimento (%s)' %
+                    (self.data_desconto.strftime('%d/%m/%Y'),
+                     self.data_vencimento.strftime('%d/%m/%Y')))
+
+        # Validar data de multa
+        if self.data_multa:
+            if not isinstance(self.data_multa, datetime.date):
+                raise BoletoException(
+                    'data_multa deve ser do tipo datetime.date')
+            if not self.data_vencimento:
+                raise BoletoException(
+                    'data_vencimento deve ser informada para validar data_multa')
+            if self.data_multa < self.data_vencimento:
+                raise BoletoException(
+                    'data_multa (%s) deve ser posterior ou igual à data_vencimento (%s)' %
+                    (self.data_multa.strftime('%d/%m/%Y'),
+                     self.data_vencimento.strftime('%d/%m/%Y')))
+
+        # Validar data de juros
+        if self.data_juros:
+            if not isinstance(self.data_juros, datetime.date):
+                raise BoletoException(
+                    'data_juros deve ser do tipo datetime.date')
+            if not self.data_vencimento:
+                raise BoletoException(
+                    'data_vencimento deve ser informada para validar data_juros')
+            if self.data_juros < self.data_vencimento:
+                raise BoletoException(
+                    'data_juros (%s) deve ser posterior ou igual à data_vencimento (%s)' %
+                    (self.data_juros.strftime('%d/%m/%Y'),
+                     self.data_vencimento.strftime('%d/%m/%Y')))
+
+    def validar_tipos(self):
+        """Valida os tipos de desconto, multa e juros
+
+        Tipos válidos:
+        - tipo_desconto: 1 (valor fixo), 2 (percentual), 3 (percentual por dia)
+        - tipo_multa: 1 (valor fixo), 2 (percentual)
+        - tipo_juros: 1 (valor diário), 2 (taxa mensal), 3 (percentual diário), 4 (taxa diária)
+
+        :raises BoletoException: Se algum tipo for inválido
+        """
+        # Validar tipo de desconto
+        if self.tipo_desconto is not None:
+            if self.tipo_desconto not in [1, 2, 3]:
+                raise BoletoException(
+                    'tipo_desconto deve ser 1 (valor fixo), 2 (percentual) ou 3 (percentual por dia)')
+
+            # Se tipo é percentual, percentual_desconto deve estar entre 0 e 100
+            if self.tipo_desconto in [2, 3]:
+                if self.percentual_desconto is None:
+                    raise BoletoException(
+                        'percentual_desconto deve ser informado quando tipo_desconto é 2 ou 3')
+                if not (0 < self.percentual_desconto <= 100):
+                    raise BoletoException(
+                        'percentual_desconto deve estar entre 0 e 100')
+
+            # Se tipo é valor fixo, valor_desconto deve ser informado
+            if self.tipo_desconto == 1:
+                if self._valor_desconto is None:
+                    raise BoletoException(
+                        'valor_desconto deve ser informado quando tipo_desconto é 1')
+
+        # Validar tipo de multa
+        if self.tipo_multa is not None:
+            if self.tipo_multa not in [1, 2]:
+                raise BoletoException(
+                    'tipo_multa deve ser 1 (valor fixo) ou 2 (percentual)')
+
+            # Se tipo é percentual, percentual_multa deve estar entre 0 e 100
+            if self.tipo_multa == 2:
+                if self.percentual_multa is None:
+                    raise BoletoException(
+                        'percentual_multa deve ser informado quando tipo_multa é 2')
+                if not (0 < self.percentual_multa <= 100):
+                    raise BoletoException(
+                        'percentual_multa deve estar entre 0 e 100')
+
+            # Se tipo é valor fixo, valor_multa deve ser informado
+            if self.tipo_multa == 1:
+                if self._valor_multa is None:
+                    raise BoletoException(
+                        'valor_multa deve ser informado quando tipo_multa é 1')
+
+        # Validar tipo de juros
+        if self.tipo_juros is not None:
+            if self.tipo_juros not in [1, 2, 3, 4]:
+                raise BoletoException(
+                    'tipo_juros deve ser 1 (valor diário), 2 (taxa mensal), 3 (percentual diário) ou 4 (taxa diária)')
+
+            # Se tipo é percentual/taxa, taxa_juros deve ser informada
+            if self.tipo_juros in [2, 3, 4]:
+                if self.taxa_juros is None:
+                    raise BoletoException(
+                        'taxa_juros deve ser informada quando tipo_juros é 2, 3 ou 4')
+                if self.taxa_juros <= 0:
+                    raise BoletoException(
+                        'taxa_juros deve ser maior que 0')
+
+            # Se tipo é valor diário, valor_juros deve ser informado
+            if self.tipo_juros == 1:
+                if self._valor_juros is None:
+                    raise BoletoException(
+                        'valor_juros deve ser informado quando tipo_juros é 1')
+
+    def validar(self):
+        """Valida todos os campos relacionados a desconto, multa e juros
+
+        :raises BoletoException: Se alguma validação falhar
+        """
+        self.validar_datas()
+        self.validar_tipos()

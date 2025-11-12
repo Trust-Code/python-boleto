@@ -36,11 +36,15 @@ class BoletoCecred(BoletoData):
                           self.nosso_numero)
 
     @property
+    def nosso_numero_formatado(self):
+        return self.format_nosso_numero()
+
+    @property
     def campo_livre(self):
-        content = "%6s%8s%9s%2s" % (self.codigo_beneficiario.zfill(6),
-                                    re.sub('[^0-9]', '', self.conta_cedente),
-                                    self.nosso_numero[
-                                        len(
-                                            self.nosso_numero.zfill(9)) - 9:],
-                                    self.carteira.zfill(2))
+        content = "%s%s%s%s" % (
+            self.codigo_beneficiario.zfill(6),
+            re.sub('[^0-9]', '', self.conta_cedente).zfill(8),
+            self.nosso_numero[len(self.nosso_numero.zfill(9)) - 9:].zfill(9),
+            self.carteira.zfill(2)
+        )
         return content

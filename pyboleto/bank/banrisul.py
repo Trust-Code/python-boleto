@@ -11,6 +11,13 @@ class BoletoBanrisul(BoletoData):
         self.codigo_banco = "041"
         self.logo_image = "logo_banrisul.jpg"
 
+    def format_nosso_numero(self):
+        return self.nosso_numero
+
+    @property
+    def nosso_numero_formatado(self):
+        return self.format_nosso_numero()
+
     @property
     def campo_livre(self):
         content = '21%04d%07d%08d40' % (int(self.agencia_cedente),

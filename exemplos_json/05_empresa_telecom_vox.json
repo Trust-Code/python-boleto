@@ -1,0 +1,32 @@
+{
+  "codigo_banco": "756",
+  "formato": "pdf",
+
+  "cedente": "Empresa Exemplo Telecom S/A",
+  "cedente_documento": "00.000.000/0001-91",
+  "cedente_endereco": "Rua Exemplo, 123 - Centro - Cidade Teste/MG - CEP: 12345-678",
+  "agencia_cedente": "4092",
+  "conta_cedente": "0",
+
+  "codigo_beneficiario": "834467",
+  "carteira": "1",
+
+  "sacado": [
+    "João da Silva Teste - CPF: 111.444.777-35",
+    "RUA EXEMPLO, 123 - CENTRO",
+    "Cidade Teste - MG - CEP: 12345-678"
+  ],
+  "sacado_documento": "111.444.777-35",
+
+  "numero_documento": "1/FAT250428093704103",
+  "nosso_numero": "374875",
+  "valor_documento": 51.23,
+  "data_vencimento": "2025-05-10",
+  "data_documento": "2025-04-28",
+  "data_processamento": "2025-05-07",
+
+  "instrucoes": [
+    "Apos o vencimento cobrar 0,033 mora/dia e 2% Multa.",
+    "Abril/2025"
+  ]
+}

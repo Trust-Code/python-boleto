@@ -58,3 +58,7 @@ Agências da Caixa"
             self.dv_nosso_numero,
         )
         return content
+
+    @property
+    def nosso_numero_formatado(self):
+        return self.format_nosso_numero()

@@ -48,6 +48,10 @@ class BoletoItau(BoletoData):
                                 self.dv_nosso_numero)
 
     @property
+    def nosso_numero_formatado(self):
+        return self.format_nosso_numero()
+
+    @property
     def campo_livre(self):
         content = "%3s%8s%1s%4s%5s%1s%3s" % (self.carteira,
                                              self.nosso_numero,

@@ -1,0 +1,135 @@
+{
+  "tipo_formato": "normal",
+  "formato_saida": "pdf",
+  "boletos": [
+    {
+      "codigo_banco": "756",
+      "cedente": "Academia FitLife LTDA",
+      "cedente_documento": "22.333.444/0001-55",
+      "cedente_endereco": "Av. Saúde, 789 - Centro - Cidade Fitness/SP - CEP: 11111-222",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "Maria Paula Oliveira",
+        "Rua das Academias, 456 - Vila Esportiva",
+        "Cidade Fitness - SP - CEP: 33333-444"
+      ],
+      "sacado_documento": "987.654.321-00",
+      "sacado_endereco": [
+        "Rua das Academias, 456",
+        "Vila Esportiva"
+      ],
+      "sacado_cidade": "Cidade Fitness",
+      "sacado_uf": "SP",
+      "sacado_cep": "33333-444",
+      "numero_documento": "MENSALIDADE-JAN-2025",
+      "nosso_numero": "200001",
+      "valor_documento": 150.00,
+      "data_vencimento": "2025-12-05",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Mensalidade Janeiro/2025",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento"
+      ],
+      "demonstrativo": [
+        "MENSALIDADE ACADEMIA - JANEIRO/2025",
+        "Plano: Premium",
+        "Valor: R$ 150,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Academia FitLife LTDA",
+      "cedente_documento": "22.333.444/0001-55",
+      "cedente_endereco": "Av. Saúde, 789 - Centro - Cidade Fitness/SP - CEP: 11111-222",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "Maria Paula Oliveira",
+        "Rua das Academias, 456 - Vila Esportiva",
+        "Cidade Fitness - SP - CEP: 33333-444"
+      ],
+      "sacado_documento": "987.654.321-00",
+      "sacado_endereco": [
+        "Rua das Academias, 456",
+        "Vila Esportiva"
+      ],
+      "sacado_cidade": "Cidade Fitness",
+      "sacado_uf": "SP",
+      "sacado_cep": "33333-444",
+      "numero_documento": "MENSALIDADE-FEV-2026",
+      "nosso_numero": "200002",
+      "valor_documento": 150.00,
+      "data_vencimento": "2026-01-05",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Mensalidade Fevereiro/2026",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento"
+      ],
+      "demonstrativo": [
+        "MENSALIDADE ACADEMIA - FEVEREIRO/2026",
+        "Plano: Premium",
+        "Valor: R$ 150,00"
+      ]
+    },
+    {
+      "codigo_banco": "756",
+      "cedente": "Academia FitLife LTDA",
+      "cedente_documento": "22.333.444/0001-55",
+      "cedente_endereco": "Av. Saúde, 789 - Centro - Cidade Fitness/SP - CEP: 11111-222",
+      "agencia_cedente": "3175",
+      "conta_cedente": "1063679",
+      "codigo_beneficiario": "559610",
+      "carteira": "1",
+      "sacado": [
+        "Maria Paula Oliveira",
+        "Rua das Academias, 456 - Vila Esportiva",
+        "Cidade Fitness - SP - CEP: 33333-444"
+      ],
+      "sacado_documento": "987.654.321-00",
+      "sacado_endereco": [
+        "Rua das Academias, 456",
+        "Vila Esportiva"
+      ],
+      "sacado_cidade": "Cidade Fitness",
+      "sacado_uf": "SP",
+      "sacado_cep": "33333-444",
+      "numero_documento": "MENSALIDADE-MAR-2026",
+      "nosso_numero": "200003",
+      "valor_documento": 150.00,
+      "data_vencimento": "2026-02-05",
+      "data_documento": "2025-11-12",
+      "data_processamento": "2025-11-12",
+      "especie": "R$",
+      "especie_documento": "DM",
+      "aceite": "N",
+      "local_pagamento": "Pagável em qualquer banco até o vencimento",
+      "instrucoes": [
+        "Mensalidade Março/2026",
+        "Não receber após o vencimento",
+        "Multa de 2% após vencimento"
+      ],
+      "demonstrativo": [
+        "MENSALIDADE ACADEMIA - MARÇO/2026",
+        "Plano: Premium",
+        "Valor: R$ 150,00"
+      ]
+    }
+  ]
+}

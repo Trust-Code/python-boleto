@@ -1,4 +1,15 @@
-coveralls
-reportlab
-pytest
-pytest-cov
+# Dependências principais
+reportlab>=4.0
+
+# Dependências de teste
+pytest>=7.0
+pytest-cov>=4.0
+coverage>=7.0
+
+# Dependências de linting e qualidade de código
+ruff>=0.1.0
+mypy>=1.0
+
+# Dependências de documentação
+sphinx>=6.0
+sphinx-rtd-theme>=1.0

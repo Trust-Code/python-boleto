@@ -50,6 +50,10 @@ class BoletoBradesco(BoletoData):
         return dv
 
     @property
+    def nosso_numero_formatado(self):
+        return self.format_nosso_numero()
+
+    @property
     def campo_livre(self):
         content = '{0:.4}{1:.2}{2:.11}{3:.7}{4:.1}'.format(
             self.agencia_cedente.split('-')[0],

@@ -128,6 +128,10 @@ Após, atualize o boleto no site bb.com.br'
         return r
 
     @property
+    def nosso_numero_formatado(self):
+        return self.format_nosso_numero()
+
+    @property
     def campo_livre(self):
         if self.format_convenio == 4:
             content = "%s%s%s%s%s" % (self.convenio,

@@ -1,0 +1,29 @@
+{
+  "codigo_banco": "756",
+  "formato": "html",
+
+  "cedente": "Escola Exemplo de Educacao Infantil LTDA",
+  "cedente_documento": "11.222.333/0001-81",
+  "cedente_endereco": "Rua das Escolas, 100 - Centro - Cidade Teste/MG",
+  "agencia_cedente": "3175",
+  "conta_cedente": "1063679",
+
+  "codigo_beneficiario": "559610",
+  "carteira": "1",
+
+  "sacado": [
+    "Empresa Teste LTDA",
+    "RUA EXEMPLO, 456 - CENTRO",
+    "Cidade Teste - MG"
+  ],
+
+  "numero_documento": "2127",
+  "nosso_numero": "150",
+  "valor_documento": 500.00,
+  "data_vencimento": "2025-11-30",
+
+  "instrucoes": [
+    "Não receber após o vencimento",
+    "Multa de 2% após vencimento"
+  ]
+}

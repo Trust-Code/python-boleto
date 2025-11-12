@@ -52,6 +52,10 @@ class BoletoSantander(BoletoData):
         return str(self.modulo11(self.nosso_numero, 9, 0))
 
     @property
+    def nosso_numero_formatado(self):
+        return self.format_nosso_numero()
+
+    @property
     def campo_livre(self):
         content = "".join([
             '9',

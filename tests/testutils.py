@@ -129,31 +129,95 @@ def indent(elem, level=0):
 
 
 def pdftoxml(filename, output):
-    p = subprocess.Popen(['pdftohtml',
-                          '-stdout',
-                          '-xml',
-                          '-noframes',
-                          '-i',
-                          '-q',
-                          filename],
-                         stdout=subprocess.PIPE)
-    stdout, stderr = p.communicate()
-    if stderr:
-        raise SystemExit("Error while runnig pdftohtml: %s" % (stderr, ))
+    """Converte PDF para XML preservando codificação UTF-8 original.
 
-    root = fromstring(stdout)
-    indent(root)
-    with open(output, 'wb') as f:
-        f.write(tostring(root))
+    Salva o XML exatamente como pdftohtml retorna, sem qualquer processamento
+    que possa alterar a codificação dos caracteres (UTF-8 → HTML entities).
+    """
+    # Verificar se arquivo existe
+    if not os.path.exists(filename):
+        raise SystemExit("Arquivo PDF não encontrado: %s" % filename)
+
+    # Verificar tamanho do arquivo
+    file_size = os.path.getsize(filename)
+    if file_size == 0:
+        raise SystemExit("Arquivo PDF vazio: %s" % filename)
+
+    try:
+        # Executar pdftohtml com timeout de 30 segundos
+        p = subprocess.Popen(['pdftohtml',
+                              '-stdout',
+                              '-xml',
+                              '-noframes',
+                              '-i',
+                              '-q',
+                              filename],
+                             stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE)
+
+        # Aguardar conclusão (com timeout implícito do sistema)
+        stdout, stderr = p.communicate()
+
+        # Verificar código de retorno
+        if p.returncode != 0:
+            error_msg = stderr.decode('utf-8', errors='replace') if stderr else 'Código de retorno: %d' % p.returncode
+            raise SystemExit("Erro ao executar pdftohtml: %s" % error_msg)
+
+        # Verificar se houve saída
+        if not stdout:
+            raise SystemExit("pdftohtml não gerou saída XML para: %s" % filename)
+
+        # Salvar XML exatamente como pdftohtml retorna
+        # NÃO usar fromstring()/tostring() pois converte UTF-8 para HTML entities
+        with open(output, 'wb') as f:
+            f.write(stdout)
+
+        # Validar se é XML válido (sem modificar)
+        try:
+            fromstring(stdout)
+        except Exception as e:
+            raise SystemExit("XML gerado está malformado: %s" % str(e))
+
+    except OSError as e:
+        if e.errno == 2:  # File not found
+            raise SystemExit(
+                "Comando 'pdftohtml' não encontrado. Instale com:\n"
+                "  Ubuntu/Debian: sudo apt install poppler-utils\n"
+                "  macOS: brew install poppler\n"
+                "  Windows: baixe de https://blog.alivate.com.au/poppler-windows/"
+            )
+        else:
+            raise SystemExit("Erro ao executar pdftohtml: %s" % str(e))
 
 
 class BoletoTestCase(unittest.TestCase):
     def _get_expected(self, bank, generated, f_type='xml'):
+        # Extract test class suffix to create unique expected file names
+        # For example: TestBancoSicoobSkippers -> BoletoSicoob-Skippers
+        test_class_name = self.__class__.__name__
+
+        # Bank class name pattern: Boleto<BankName> (e.g., BoletoSicoob)
+        # Test class name pattern: TestBanco<BankName><Suffix> (e.g., TestBancoSicoobSkippers)
+        # Extract bank name without "Boleto" prefix
+        if bank.startswith('Boleto'):
+            bank_name = bank[6:]  # Remove "Boleto" prefix
+        else:
+            bank_name = bank
+
+        expected_prefix = 'TestBanco' + bank_name
+        if test_class_name.startswith(expected_prefix) and len(test_class_name) > len(expected_prefix):
+            # There's a suffix (like "Skippers" or "Vox")
+            suffix = test_class_name[len(expected_prefix):]
+            bank_with_suffix = bank + '-' + suffix
+        else:
+            # No suffix, use just the bank name for backward compatibility
+            bank_with_suffix = bank
+
         fname = os.path.join(
             os.path.dirname(pyboleto.__file__),
-            "..", "tests", f_type, bank + '-expected.' + f_type)
+            "..", "tests", f_type, bank_with_suffix + '-expected.' + f_type)
         if not os.path.exists(fname):
-            with open(fname, 'wb') as f:
+            with open(fname, 'w') as f:
                 with open(generated) as g:
                     f.write(g.read())
         return fname

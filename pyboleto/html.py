@@ -7,13 +7,14 @@
 
     :copyright: © 2012 by Artur Felipe de Sousa
     :license: BSD, see LICENSE for more details.
-    
+
 """
 import os
 import string
 import sys
 import codecs
 import base64
+from datetime import date, datetime
 
 from itertools import chain
 if sys.version_info < (3,):
@@ -21,6 +22,26 @@ if sys.version_info < (3,):
     zip_longest  # chamando para evitar erro de nao uso do zip_longest
 else:
     from itertools import zip_longest
+
+
+def format_date_for_display(date_value):
+    """Formata uma data para exibição, tratando tanto objetos date quanto strings"""
+    if not date_value:
+        return ''
+    if isinstance(date_value, str):
+        # Se já é string, tenta converter para date e depois formatar
+        # ou retorna como está se já estiver no formato DD/MM/YYYY
+        if '/' in date_value and len(date_value) == 10:
+            return date_value  # Já está no formato DD/MM/YYYY
+        try:
+            # Tenta converter de YYYY-MM-DD para DD/MM/YYYY
+            dt = datetime.strptime(date_value, '%Y-%m-%d').date()
+            return dt.strftime('%d/%m/%Y')
+        except:
+            return date_value
+    if isinstance(date_value, (date, datetime)):
+        return date_value.strftime('%d/%m/%Y')
+    return ''
 
 DIGITS = [
     ['n', 'n', 'w', 'w', 'n'],
@@ -97,12 +118,12 @@ class BoletoHTML(object):
         # Cabeçalho
         tpl_data['logo_img'] = ''
         if boletoDados.logo_image:
-            img = codecs.open(
-                self._load_image(boletoDados.logo_image), mode='rb')
-            aux = img.read()
-            aux = base64.b64encode(aux)
-            img_base64 = 'data:image/jpeg;base64,{0}'.format(aux.decode())
-            tpl_data['logo_img'] = img_base64
+            with codecs.open(
+                self._load_image(boletoDados.logo_image), mode='rb') as img:
+                aux = img.read()
+                aux = base64.b64encode(aux)
+                img_base64 = 'data:image/jpeg;base64,{0}'.format(aux.decode())
+                tpl_data['logo_img'] = img_base64
         tpl_data['codigo_dv_banco'] = boletoDados.codigo_dv_banco
 
         # Corpo
@@ -111,17 +132,20 @@ class BoletoHTML(object):
         tpl_data['cedente_documento'] = boletoDados.cedente_documento
 
         data_vencimento = boletoDados.data_vencimento
-        tpl_data['data_vencimento'] = data_vencimento.strftime('%d/%m/%Y')
+        tpl_data['data_vencimento'] = format_date_for_display(data_vencimento)
         tpl_data['sacado'] = boletoDados.sacado[0]
-        tpl_data['nosso_numero_format'] = boletoDados.format_nosso_numero()
+        tpl_data['nosso_numero_format'] = boletoDados.nosso_numero_formatado
         tpl_data['numero_documento'] = boletoDados.numero_documento
 
         data_documento = boletoDados.data_documento
-        tpl_data['data_documento'] = data_documento.strftime('%d/%m/%Y')
+        tpl_data['data_documento'] = format_date_for_display(data_documento)
         tpl_data['cedente_endereco'] = boletoDados.cedente_endereco
 
         valor_doc = self._formataValorParaExibir(boletoDados.valor_documento)
         tpl_data['valor_documento'] = valor_doc
+
+        valor_desc = self._formataValorParaExibir(boletoDados.valor_desconto)
+        tpl_data['valor_desconto'] = valor_desc
 
         # Demonstrativo
         tpl_data['demonstrativo'] = ''
@@ -147,18 +171,18 @@ class BoletoHTML(object):
         # Cabeçalho
         tpl_data['logo_img'] = ''
         if boletoDados.logo_image:
-            img = codecs.open(
-                self._load_image(boletoDados.logo_image), mode='rb')
-            aux = img.read()
-            aux = base64.b64encode(aux)
-            img_base64 = 'data:image/jpeg;base64,{0}'.format(aux.decode())
-            tpl_data['logo_img'] = img_base64
+            with codecs.open(
+                self._load_image(boletoDados.logo_image), mode='rb') as img:
+                aux = img.read()
+                aux = base64.b64encode(aux)
+                img_base64 = 'data:image/jpeg;base64,{0}'.format(aux.decode())
+                tpl_data['logo_img'] = img_base64
         tpl_data['codigo_dv_banco'] = boletoDados.codigo_dv_banco
         tpl_data['linha_digitavel'] = boletoDados.linha_digitavel
 
         # Corpo
         data_vencimento = boletoDados.data_vencimento
-        tpl_data['data_vencimento'] = data_vencimento.strftime('%d/%m/%Y')
+        tpl_data['data_vencimento'] = format_date_for_display(data_vencimento)
 
         # value em unicode em data.py
         if isinstance(boletoDados.local_pagamento, str):
@@ -169,14 +193,14 @@ class BoletoHTML(object):
         tpl_data['agencia_conta_cedente'] = boletoDados.agencia_conta_cedente
 
         data_documento = boletoDados.data_documento
-        tpl_data['data_documento'] = data_documento.strftime('%d/%m/%Y')
+        tpl_data['data_documento'] = format_date_for_display(data_documento)
         tpl_data['numero_documento'] = boletoDados.numero_documento
         tpl_data['especie_documento'] = boletoDados.especie_documento
         tpl_data['aceite'] = boletoDados.aceite
 
         data_process = boletoDados.data_processamento
-        tpl_data['data_processamento'] = data_process.strftime('%d/%m/%Y')
-        tpl_data['nosso_numero_format'] = boletoDados.format_nosso_numero()
+        tpl_data['data_processamento'] = format_date_for_display(data_process)
+        tpl_data['nosso_numero_format'] = boletoDados.nosso_numero_formatado
         tpl_data['carteira'] = boletoDados.carteira
         tpl_data['especie'] = boletoDados.especie
         tpl_data['quantidade'] = boletoDados.quantidade
@@ -186,6 +210,14 @@ class BoletoHTML(object):
 
         valor_doc = self._formataValorParaExibir(boletoDados.valor_documento)
         tpl_data['valor_documento'] = valor_doc
+
+        # Adiciona valor_desconto para evitar KeyError no template
+        valor_desc = self._formataValorParaExibir(boletoDados.valor_desconto)
+        tpl_data['valor_desconto'] = valor_desc
+
+        # Adiciona valor_cobrado (geralmente igual ao valor_documento)
+        valor_cobrado = self._formataValorParaExibir(boletoDados.valor_documento)
+        tpl_data['valor_cobrado'] = valor_cobrado
 
         # Instruções
         tpl_data['instrucoes'] = ''

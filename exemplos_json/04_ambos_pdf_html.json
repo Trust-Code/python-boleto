@@ -1,0 +1,21 @@
+{
+  "codigo_banco": "756",
+  "formato": "ambos",
+
+  "cedente": "Empresa Exemplo Comercio LTDA",
+  "cedente_documento": "22.333.444/0001-55",
+  "cedente_endereco": "Av. Comercial, 1000 - Centro - Belo Horizonte/MG",
+  "agencia_cedente": "3175",
+  "conta_cedente": "1063679",
+
+  "codigo_beneficiario": "559610",
+  "carteira": "1",
+
+  "sacado": "Cliente Exemplo - CPF: 111.222.333-44",
+  "sacado_documento": "111.222.333-44",
+
+  "numero_documento": "FAT-2025-001",
+  "nosso_numero": "200",
+  "valor_documento": 750.00,
+  "data_vencimento": "2025-12-15"
+}

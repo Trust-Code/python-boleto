@@ -21,7 +21,7 @@ def print_bb():
 
         d.carteira = '18'
         d.cedente = 'Empresa ACME LTDA'
-        d.cedente_documento = "102.323.777-01"
+        d.cedente_documento = "000.000.001-91"
         d.cedente_endereco = ("Rua Acme, 123 - " +
                               "Centro - Sao Paulo/SP - " +
                               "CEP: 12345-678")
@@ -63,7 +63,7 @@ def print_real():
         d = BoletoReal()
         d.carteira = '57'  # Contrato firmado com o Banco Real
         d.cedente = 'Empresa ACME LTDA'
-        d.cedente_documento = "102.323.777-01"
+        d.cedente_documento = "000.000.001-91"
         d.cedente_endereco = ("Rua Acme, 123 - Centro - Sao Paulo/SP - " +
                               "CEP: 12345-678")
         d.agencia_cedente = '0531'
@@ -107,7 +107,7 @@ def print_bradesco():
         d = BoletoBradesco()
         d.carteira = '06'  # Contrato firmado com o Banco Bradesco
         d.cedente = 'Empresa ACME LTDA'
-        d.cedente_documento = "102.323.777-01"
+        d.cedente_documento = "000.000.001-91"
         d.cedente_endereco = ("Rua Acme, 123 - Centro - Sao Paulo/SP - " +
                               "CEP: 12345-678")
         d.agencia_cedente = '0278-0'
@@ -170,7 +170,7 @@ def print_santander():
         d.ios = '0'
 
         d.cedente = 'Empresa ACME LTDA'
-        d.cedente_documento = "102.323.777-01"
+        d.cedente_documento = "000.000.001-91"
         d.cedente_endereco = ("Rua Acme, 123 - Centro - Sao Paulo/SP - " +
                               "CEP: 12345-678")
 
@@ -206,7 +206,7 @@ def print_caixa():
         d = BoletoCaixa()
         d.carteira = 'SR'  # Contrato firmado com o Banco Bradesco
         d.cedente = 'Empresa ACME LTDA'
-        d.cedente_documento = "102.323.777-01"
+        d.cedente_documento = "000.000.001-91"
         d.cedente_endereco = ("Rua Acme, 123 - Centro - Sao Paulo/SP - " +
                               "CEP: 12345-678")
         d.agencia_cedente = '1565'
