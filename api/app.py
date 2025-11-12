@@ -161,6 +161,17 @@ def criar_boleto(dados: Dict[str, Any]):
     return boleto
 
 
+def format_date(date_value) -> str:
+    """Formata uma data para string, tratando tanto objetos date quanto strings"""
+    if not date_value:
+        return None
+    if isinstance(date_value, str):
+        return date_value
+    if isinstance(date_value, (date, datetime)):
+        return date_value.strftime('%Y-%m-%d')
+    return None
+
+
 def boleto_to_dict(boleto) -> Dict[str, Any]:
     """
     Converte objeto boleto em dicionário com todos os dados
@@ -185,9 +196,9 @@ def boleto_to_dict(boleto) -> Dict[str, Any]:
         'sacado_cidade': getattr(boleto, 'sacado_cidade', ''),
         'sacado_uf': getattr(boleto, 'sacado_uf', ''),
         'sacado_cep': getattr(boleto, 'sacado_cep', ''),
-        'data_vencimento': boleto.data_vencimento.strftime('%Y-%m-%d') if boleto.data_vencimento else None,
-        'data_documento': boleto.data_documento.strftime('%Y-%m-%d') if boleto.data_documento else None,
-        'data_processamento': boleto.data_processamento.strftime('%Y-%m-%d') if boleto.data_processamento else None,
+        'data_vencimento': format_date(boleto.data_vencimento),
+        'data_documento': format_date(boleto.data_documento),
+        'data_processamento': format_date(boleto.data_processamento),
         'carteira': getattr(boleto, 'carteira', ''),
         'especie': getattr(boleto, 'especie', ''),
         'especie_documento': getattr(boleto, 'especie_documento', ''),
