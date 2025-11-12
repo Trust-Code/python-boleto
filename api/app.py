@@ -174,39 +174,20 @@ def format_date(date_value) -> str:
 
 def boleto_to_dict(boleto) -> Dict[str, Any]:
     """
-    Converte objeto boleto em dicionário com todos os dados
+    Converte objeto boleto em dicionário com apenas os dados calculados/modificados
+    Retorna somente os campos gerados pela biblioteca, não os dados de entrada
     """
-    return {
-        'codigo_banco': boleto.codigo_banco,
-        'nome_banco': getattr(boleto, 'nome_banco', ''),
+    resultado = {
         'linha_digitavel': boleto.linha_digitavel,
         'codigo_barras': boleto.barcode,
-        'nosso_numero': boleto.nosso_numero,
-        'nosso_numero_formatado': getattr(boleto, 'nosso_numero_formatado', ''),
-        'numero_documento': boleto.numero_documento,
-        'valor_documento': str(boleto.valor_documento),
-        'cedente': boleto.cedente,
-        'cedente_documento': boleto.cedente_documento,
-        'cedente_endereco': boleto.cedente_endereco,
-        'agencia_cedente': boleto.agencia_cedente,
-        'conta_cedente': boleto.conta_cedente,
-        'sacado': boleto.sacado,
-        'sacado_documento': boleto.sacado_documento,
-        'sacado_endereco': boleto.sacado_endereco,
-        'sacado_cidade': getattr(boleto, 'sacado_cidade', ''),
-        'sacado_uf': getattr(boleto, 'sacado_uf', ''),
-        'sacado_cep': getattr(boleto, 'sacado_cep', ''),
-        'data_vencimento': format_date(boleto.data_vencimento),
-        'data_documento': format_date(boleto.data_documento),
-        'data_processamento': format_date(boleto.data_processamento),
-        'carteira': getattr(boleto, 'carteira', ''),
-        'especie': getattr(boleto, 'especie', ''),
-        'especie_documento': getattr(boleto, 'especie_documento', ''),
-        'aceite': getattr(boleto, 'aceite', ''),
-        'local_pagamento': getattr(boleto, 'local_pagamento', ''),
-        'instrucoes': getattr(boleto, 'instrucoes', []),
-        'demonstrativo': getattr(boleto, 'demonstrativo', []),
     }
+
+    # Adiciona nosso_numero_formatado se foi formatado pelo banco
+    nosso_numero_formatado = getattr(boleto, 'nosso_numero_formatado', '')
+    if nosso_numero_formatado and nosso_numero_formatado != boleto.nosso_numero:
+        resultado['nosso_numero_formatado'] = nosso_numero_formatado
+
+    return resultado
 
 
 @app.route('/api/health', methods=['GET'])
